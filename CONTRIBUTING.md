@@ -4,7 +4,7 @@ Thanks for being willing to contribute!
 
 ## Submitting Bug Reports
 
-Please use the [GitHub issue tracker](https://github.com/panates/javascript/issues). 
+Please use the [GitHub issue tracker](https://github.com/panates/node-repo-presets/issues). 
 
 Before creating a new issue, do a quick search to see if the problem has been reported already.
 
@@ -20,4 +20,4 @@ Before creating a new issue, do a quick search to see if the problem has been re
 
 1. Create your feature branch: `git checkout -b my-new-feature`
 1. Write code
-1. Once complete, submit a [pull request on GitHub](https://github.com/panates/javascript/pulls).
+1. Once complete, submit a [pull request on GitHub](https://github.com/panates/node-repo-presets/pulls).

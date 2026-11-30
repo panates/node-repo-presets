@@ -1,7 +1,7 @@
 # @panates/eslint-config-react
 
 React rules for Panates' ESLint config, on top of
-[`@panates/eslint-config-ts`](https://github.com/panates/javascript/tree/main/packages/eslint-config-ts).
+[`@panates/eslint-config-ts`](https://github.com/panates/node-repo-presets/tree/main/packages/eslint-config-ts).
 For TypeScript React projects, ESLint 10 and flat config.
 
 | Config                              | For                            | Brings                                                                                                                                                                                  |
