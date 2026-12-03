@@ -9,7 +9,8 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@panates/eslint-config": "^2.4.0"
+    "@panates/eslint-config": "^2.4.0",
+    "eslint-plugin-tsdoc": "^0.5.4"
   },
   "peerDependencies": {
     "typescript": ">=6 <7",

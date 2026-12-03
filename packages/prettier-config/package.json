@@ -1,0 +1,50 @@
+{
+  "name": "@panates/prettier-config",
+  "version": "1.0.0",
+  "description": "Shared prettier options for Panates repositories",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "peerDependencies": {
+    "prettier": ">=3"
+  },
+  "scripts": {
+    "format": "prettier . --write --log-level=warn",
+    "prepublish": "npm run format"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "Panates",
+  "license": "MIT",
+  "homepage": "https://github.com/panates/node-repo-presets/tree/main/packages/prettier-config",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/panates/node-repo-presets.git",
+    "directory": "./packages/prettier-config"
+  },
+  "bugs": {
+    "url": "https://github.com/panates/node-repo-presets/issues"
+  },
+  "keywords": [
+    "prettier",
+    "prettier-config",
+    "panates",
+    "styleguide"
+  ],
+  "contributors": [
+    "Eray Hanoglu <e.hanoglu@panates.com>",
+    "Ilker Gurelli <i.gurelli@panates.com>",
+    "Onur Tokel <o.tokel@panates.com>",
+    "Bircan Yuruk <b.yuruk@panates.com>"
+  ]
+}
