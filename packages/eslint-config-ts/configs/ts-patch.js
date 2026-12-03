@@ -1,3 +1,4 @@
+import tsdoc from 'eslint-plugin-tsdoc';
 import tsEslint from 'typescript-eslint';
 
 export default [
@@ -64,6 +65,19 @@ export default [
       '@typescript-eslint/no-empty-object-type': 'off',
       '@typescript-eslint/no-unsafe-function-type': 'off',
       '@typescript-eslint/no-wrapper-object-types': 'off',
+    },
+  },
+  /**
+   * TSDoc syntax only: a malformed tag or an unclosed inline tag is an error, nothing about style or
+   * coverage. The doc rules themselves (what goes in TSDoc and what in a block comment) are a
+   * writing standard, not something a linter can check.
+   */
+  {
+    name: 'panates/tsdoc',
+    files: ['**/*.{ts,tsx,mts,cts}'],
+    plugins: { tsdoc },
+    rules: {
+      'tsdoc/syntax': 'error',
     },
   },
 ];

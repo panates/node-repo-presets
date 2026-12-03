@@ -19,14 +19,14 @@
   },
   "author": "Panates",
   "license": "MIT",
-  "homepage": "https://github.com/panates/javascript/tree/main/packages/tsconfig",
+  "homepage": "https://github.com/panates/node-repo-presets/tree/main/packages/tsconfig",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/panates/javascript.git",
+    "url": "git+https://github.com/panates/node-repo-presets.git",
     "directory": "./packages/eslint-config"
   },
   "bugs": {
-    "url": "https://github.com/panates/javascript/issues"
+    "url": "https://github.com/panates/node-repo-presets/issues"
   },
   "keywords": [
     "eslint",

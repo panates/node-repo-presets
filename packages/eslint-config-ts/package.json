@@ -9,7 +9,8 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@panates/eslint-config": "^2.4.0"
+    "@panates/eslint-config": "^2.4.0",
+    "eslint-plugin-tsdoc": "^0.5.4"
   },
   "peerDependencies": {
     "typescript": ">=6 <7",
@@ -25,14 +26,14 @@
   },
   "author": "Panates",
   "license": "MIT",
-  "homepage": "https://github.com/panates/javascript/tree/main/packages/eslint-config-ts",
+  "homepage": "https://github.com/panates/node-repo-presets/tree/main/packages/eslint-config-ts",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/panates/javascript.git",
+    "url": "git+https://github.com/panates/node-repo-presets.git",
     "directory": "./packages/eslint-config-ts"
   },
   "bugs": {
-    "url": "https://github.com/panates/javascript/issues"
+    "url": "https://github.com/panates/node-repo-presets/issues"
   },
   "keywords": [
     "eslint",

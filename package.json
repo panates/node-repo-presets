@@ -34,5 +34,12 @@
     "test": "mocha",
     "qc": "rman run lint",
     "prepare": "husky"
+  },
+  "overrides": {
+    "glob": "^14.0.7",
+    "minimatch": "^11.0.9",
+    "@netlify/parse-npm-script": {
+      "minimatch": "^3.1.5"
+    }
   }
 }
