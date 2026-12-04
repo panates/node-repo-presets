@@ -11,7 +11,7 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@panates/eslint-config-ts": "^2.5.1"
+    "@panates/eslint-config-ts": "workspace:^"
   },
   "peerDependencies": {
     "eslint": ">=10",

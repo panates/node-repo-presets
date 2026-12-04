@@ -1,7 +1,4 @@
-// The configs are this repository's own workspace packages, not dependencies of the root.
-// eslint-disable-next-line import-x/no-extraneous-dependencies
 import panatesEslint from '@panates/eslint-config-ts';
-// eslint-disable-next-line import-x/no-extraneous-dependencies
 import globals from 'globals';
 
 /** @type {import('eslint').Linter.Config[]} */

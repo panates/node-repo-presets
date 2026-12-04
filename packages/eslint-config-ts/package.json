@@ -9,7 +9,7 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@panates/eslint-config": "^2.5.1",
+    "@panates/eslint-config": "workspace:^",
     "@microsoft/tsdoc": "^0.17.1",
     "@microsoft/tsdoc-config": "^0.18.3"
   },

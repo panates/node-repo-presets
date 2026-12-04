@@ -3,22 +3,30 @@
   "version": "2026.12.4-1257",
   "private": true,
   "description": "A mostly reasonable approach to JavaScript and TypeScript",
-  "workspaces": [
-    "packages/*"
-  ],
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
     "tslib": "^2.9.1"
   },
   "devDependencies": {
+    "@panates/eslint-config-ts": "workspace:*",
+    "@panates/prettier-config": "workspace:*",
+    "@panates/tsconfig": "workspace:*",
     "@swc-node/register": "^1.12.1",
     "@swc/core": "^1.16.22",
     "@swc/helpers": "^0.5.24",
     "@types/mocha": "^10.0.10",
     "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
     "expect": "^30.5.2",
+    "globals": "^17.15.0",
     "husky": "^9.1.7",
     "mocha": "^12.0.3",
     "npm-check-updates": "^23.1.1",
+    "prettier": "^3.10.2",
     "typescript": "6.0.3"
   },
   "author": "Panates",
@@ -34,12 +42,5 @@
     "test": "mocha",
     "qc": "rman run lint",
     "prepare": "husky"
-  },
-  "overrides": {
-    "glob": "^14.0.7",
-    "minimatch": "^11.0.9",
-    "@netlify/parse-npm-script": {
-      "minimatch": "^3.1.5"
-    }
   }
 }
