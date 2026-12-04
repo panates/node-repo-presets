@@ -28,6 +28,8 @@
     "mocha": "^12.0.3",
     "npm-check-updates": "^23.1.1",
     "prettier": "^3.10.2",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.1",
     "typescript": "6.0.3"
   },
   "author": "Panates",

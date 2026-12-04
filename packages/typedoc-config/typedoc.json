@@ -1,0 +1,35 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "plugin": ["typedoc-plugin-markdown", "./member-order.js"],
+  "readme": "none",
+  "excludePrivate": true,
+  "excludeProtected": true,
+  "excludeInternal": true,
+  "skipErrorChecking": true,
+  "sanitizeComments": true,
+  "disableSources": true,
+  "useCodeBlocks": true,
+  "parametersFormat": "htmlTable",
+  "interfacePropertiesFormat": "htmlTable",
+  "classPropertiesFormat": "htmlTable",
+  "enumMembersFormat": "htmlTable",
+  "typeDeclarationFormat": "htmlTable",
+  "tableColumnSettings": {
+    "hideInherited": true,
+    "hideOverrides": true,
+    "leftAlignHeaders": true
+  },
+  "pageTitleTemplates": {
+    "index": "API Reference",
+    "member": "{name}"
+  },
+  "sidebar": {
+    "pretty": true
+  },
+  "validation": {
+    "notExported": true,
+    "invalidLink": true,
+    "rewrittenLink": true,
+    "notDocumented": false
+  }
+}

@@ -1,6 +1,6 @@
 # node-repo-presets
 
-Shared ESLint, Prettier, TypeScript and rman presets for Panates JavaScript and TypeScript repositories.
+Shared ESLint, Prettier, TypeScript, TypeDoc and rman presets for Panates JavaScript and TypeScript repositories.
 
 [![Test](https://github.com/panates/node-repo-presets/actions/workflows/test.yml/badge.svg?branch=dev)](https://github.com/panates/node-repo-presets/actions/workflows/test.yml)
 [![Test Coverage](https://img.shields.io/coveralls/panates/node-repo-presets/main.svg)](https://coveralls.io/r/panates/node-repo-presets)
@@ -12,6 +12,7 @@ Shared ESLint, Prettier, TypeScript and rman presets for Panates JavaScript and 
 | [`@panates/eslint-config-react`](https://github.com/panates/node-repo-presets/tree/main/packages/eslint-config-react) | React rules, with `/next` and `/vite` entries                     | [![npm](https://img.shields.io/npm/v/@panates/eslint-config-react)](https://www.npmjs.com/package/@panates/eslint-config-react) [![downloads](https://img.shields.io/npm/dm/@panates/eslint-config-react)](https://www.npmjs.com/package/@panates/eslint-config-react) |
 | [`@panates/prettier-config`](https://github.com/panates/node-repo-presets/tree/main/packages/prettier-config)         | Shared Prettier options                                           | [![npm](https://img.shields.io/npm/v/@panates/prettier-config)](https://www.npmjs.com/package/@panates/prettier-config) [![downloads](https://img.shields.io/npm/dm/@panates/prettier-config)](https://www.npmjs.com/package/@panates/prettier-config)                 |
 | [`@panates/tsconfig`](https://github.com/panates/node-repo-presets/tree/main/packages/tsconfig)                       | Base, Node.js and build `tsconfig` files                          | [![npm](https://img.shields.io/npm/v/@panates/tsconfig)](https://www.npmjs.com/package/@panates/tsconfig) [![downloads](https://img.shields.io/npm/dm/@panates/tsconfig)](https://www.npmjs.com/package/@panates/tsconfig)                                             |
+| [`@panates/typedoc-config`](https://github.com/panates/node-repo-presets/tree/main/packages/typedoc-config) | TypeDoc options, member order plugin and Docusaurus styles for API references | [![npm](https://img.shields.io/npm/v/@panates/typedoc-config)](https://www.npmjs.com/package/@panates/typedoc-config) [![downloads](https://img.shields.io/npm/dm/@panates/typedoc-config)](https://www.npmjs.com/package/@panates/typedoc-config) |
 | [`@panates/rman-preset`](https://github.com/panates/node-repo-presets/tree/main/packages/rman-preset)                 | rman settings and commands for Node.js repositories               | [![npm](https://img.shields.io/npm/v/@panates/rman-preset)](https://www.npmjs.com/package/@panates/rman-preset) [![downloads](https://img.shields.io/npm/dm/@panates/rman-preset)](https://www.npmjs.com/package/@panates/rman-preset)                                 |
 
 The three ESLint configs release together on one version line. See [CONTRIBUTING.md](https://github.com/panates/node-repo-presets/blob/main/CONTRIBUTING.md) to work on them.
