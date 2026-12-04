@@ -4,7 +4,7 @@ import globals from 'globals';
 /** @type {import('eslint').Linter.Config[]} */
 export default [
   {
-    ignores: ['node_modules/**/*', 'packages/*/node_modules/**/*', 'packages/*/build/**/*'],
+    ignores: ['node_modules/**/*', 'packages/*/node_modules/**/*', 'packages/*/build/**/*', 'coverage/**/*'],
   },
   ...panatesEslint.configs.node,
   {
