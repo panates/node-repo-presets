@@ -1,13 +1,13 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import nextPlugin15 from '@next/eslint-plugin-next-15';
 import type { Linter } from 'eslint';
 import { ESLint } from 'eslint';
-import nextPlugin15 from '@next/eslint-plugin-next-15';
 import { expect } from 'expect';
-import panatesReact from '../index.js';
 import nextConfig, { coreWebVitals } from '../configs/next.js';
 import viteConfig from '../configs/vite.js';
+import panatesReact from '../index.js';
 
 /**
  * Each config run by a real ESLint over a file, asserting on the rule ids that fire.
@@ -25,7 +25,7 @@ describe('@panates/eslint-config-react', () => {
     const [result] = await eslint.lintText(code, { filePath: path.join(dir, file) });
     /** Formatting is the base config's subject, and a temporary directory has no `.prettierrc`, so
      *  prettier would hold these samples to its defaults rather than this repository's style. */
-    return result!.messages.map((m) => m.ruleId ?? `fatal: ${m.message}`).filter((id) => id !== 'prettier/prettier');
+    return result!.messages.map(m => m.ruleId ?? `fatal: ${m.message}`).filter(id => id !== 'prettier/prettier');
   }
 
   async function ignored(config: Linter.Config[], file: string): Promise<boolean> {
@@ -64,7 +64,7 @@ export function Bad({ on }: { on: boolean }) {
 }
 `,
       );
-      expect(ids.filter((id) => /rules-of-hooks/.test(id ?? ''))).toEqual(['react-hooks/rules-of-hooks']);
+      expect(ids.filter(id => /rules-of-hooks/.test(id ?? ''))).toEqual(['react-hooks/rules-of-hooks']);
     });
 
     it('reports an effect dependency left out - once, though both plugins have the rule', async () => {
@@ -81,7 +81,7 @@ export function Effect({ id }: { id: string }) {
 }
 `,
       );
-      expect(ids.filter((id) => /exhaustive-deps/.test(id))).toEqual(['react-hooks/exhaustive-deps']);
+      expect(ids.filter(id => /exhaustive-deps/.test(id))).toEqual(['react-hooks/exhaustive-deps']);
     });
 
     /** A bundler resolves `./Button` - the base config's `.js` rule is Node's and is off here. */
@@ -132,8 +132,8 @@ export const Box = forwardRef<HTMLDivElement>(function Box(_props, ref) {
 `;
 
     /**
-     * A library supporting React 18 cannot take React 19's idioms: \`ref\` as an ordinary prop does not
-     * exist there. \`@eslint-react\` gates those rules on \`settings['react-x'].version\`, which is
+     * A library supporting React 18 cannot take React 19's idioms: `ref` as an ordinary prop does not
+     * exist there. `@eslint-react` gates those rules on `settings['react-x'].version`, which is
      * what the README tells a library to set.
      */
     it("leaves React 19's idioms alone when the settings name an older React", async () => {
@@ -173,7 +173,7 @@ export function useThing(on: boolean) {
 }
 `,
           )
-        ).filter((id) => id === 'panates-react/inert').length;
+        ).filter(id => id === 'panates-react/inert').length;
 
       it('reports an expression and the bare shorthand below React 19', async () => {
         const react18 = withReact('18.0.0');

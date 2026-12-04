@@ -1,15 +1,19 @@
 name: Test
 on:
-  # Can be called from other workflows
+  # release.yml runs the tests before a release
   workflow_call:
 
   # Can be run manually
   workflow_dispatch:
 
-  # on git push
+  # Every push but to main, which gets its tests from release.yml
   push:
-    branches:
-      - dev
+    branches-ignore:
+      - main
+
+# This workflow only reads the repository
+permissions:
+  contents: read
 
 # Only one run per branch at a time
 concurrency:
@@ -18,44 +22,33 @@ concurrency:
 
 jobs:
   test:
+    # A push whose commit message says no-test skips the tests
     if: >
-      github.event_name == 'workflow_dispatch' ||
-      (
-        github.event_name == 'push' &&
-        !(
-          contains(github.event.head_commit.message, 'no-test') ||
-          (
-            startsWith(github.event.head_commit.message, 'Merge pull request') &&
-            contains(github.event.head_commit.message, '/dev')
-          )
-        )
-      )
+      github.event_name != 'push' ||
+      !contains(github.event.head_commit.message, 'no-test')
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-
+    timeout-minutes: 15
     steps:
-      # Checks out as well, so there is no separate actions/checkout step.
-      #
-      # `panates/ghac-setup-node` was the old name of this same repository - GitHub still redirects
-      # it, which is why it kept working, but the current name is what should be written down.
-      #
-      # `rman-version` replaces the `npm install rman -g` step this used to have: that installed
-      # whatever `latest` happened to be, so the day rman 2.0.0 reached `latest` this job would have
-      # jumped a major without anything here changing.
-      - name: 'Setup Environment'
+      # Checks the repository out, installs what the lockfile pins and puts rman on the PATH
+      - name: Setup Environment
         uses: panates/gh-setup-node@v2
         with:
-          node-version: '20.19.2'
-          # A floating major, matching what node-release.yaml pins for the release path. This was
-          # briefly an exact `2.0.0-beta.5`: until rman 2.0.0 shipped, `rman@2` did not resolve at
-          # all - npm's dist-tags were `latest: 2.0.0-beta.3` and `beta: 2.0.0-beta.5`, and a bare
-          # `2` range does not match a prerelease.
+          node-version: '24'
           rman-version: '2'
+          install: 'ci'
 
-      # **`npm run qc`, not `rman run qc`.** Under rman 2 the monorepo root's own script no longer
-      # counts toward the script being defined - the root contributes only pre/post bookends - so
-      # `rman run qc` fails with `No package defines a "qc" script.` (measured, exit 1), since `qc`
-      # is declared in the root package.json alone. npm runs that root script, which is itself
-      # `rman run lint`, and `lint` *is* declared by the packages.
-      - name: Run qc tests
-        run: npm run qc
+      # One ESLint run from the root covers every package, the root configs and the specs. This
+      # repository does not extend @panates/rman-preset (its packages publish in place, see
+      # CLAUDE.md), so it has no `rman lint` and no `rman check`.
+      - name: Run linter test
+        run: pnpm run qc
+
+      - name: Run unit tests
+        run: pnpm run citest
+
+      # release.yml sends this report to Coveralls under the release commit on main
+      - name: Keep the coverage report for the release
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: coverage/lcov.info

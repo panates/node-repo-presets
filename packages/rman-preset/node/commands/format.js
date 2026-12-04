@@ -60,7 +60,7 @@ const positionals = {
  *
  * @param {import('rman').RmanApplication} app
  */
-export default (app) => {
+export default app => {
   const repository = app.repository;
   return {
     command: COMMAND,
@@ -74,7 +74,7 @@ export default (app) => {
       { command: '$0 format packages/core', description: '# Just one directory' },
     ],
     /** @param {import('rman').ArgsOf<typeof config, typeof COMMAND>} args */
-    handler: async (args) => {
+    handler: async args => {
       const paths = args.paths?.length ? args.paths : ['.'];
       /** `--log-level=warn` only when writing: on success prettier then says nothing, which is what
        *  you want from a formatter. `--check` has to keep its default level - the list of

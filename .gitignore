@@ -1,14 +1,23 @@
 # compiled output
 node_modules
 packages/*/node_modules
+build/
+packages/*/build
 *.cache.json
 *.tsbuildinfo
-graphify-out
-.claude
 
-# environment variables
+# Environment variables: only an example file is committed
 .env
+.env.*
+!.env.example
 env-dev.ts
+
+# Claude Code: .claude/settings.json is shared and committed, these are local
+# (.claude/local/ holds the handoff note between sessions)
+.claude/settings.local.json
+.claude/worktrees/
+.claude/local/
+graphify-out
 
 # Logs
 logs

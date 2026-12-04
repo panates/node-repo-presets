@@ -85,5 +85,5 @@ function write(dir: string, rel: string, content: string): void {
 
 /** The installed copy in *this* repository, which is what the fixture links in. */
 function resolvePackage(name: string): string {
-  return path.resolve(import.meta.dirname, '../../../node_modules', name);
+  return path.resolve(import.meta.dirname, '../node_modules', name);
 }

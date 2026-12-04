@@ -1,11 +1,9 @@
 {
-  "include": ["./packages"],
+  "extends": "./tsconfig-base.json",
+  "include": ["./packages", "./support", "./"],
   "exclude": ["node_modules", "build", "coverage", "docs"],
   "compilerOptions": {
-    "baseUrl": "./",
-    "paths": {
-      "@panates/eslint-config": ["./packages/eslint-config"],
-      "@panates/eslint-config/*": ["./packages/eslint-config/*"]
-    }
+    "noEmit": true,
+    "types": ["node", "mocha"]
   }
 }

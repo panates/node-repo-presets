@@ -97,7 +97,7 @@ const positionals = {
  *
  * @param {import('rman').RmanApplication} app
  */
-export default (app) => {
+export default app => {
   const repository = app.repository;
   return {
     command: COMMAND,
@@ -118,7 +118,7 @@ export default (app) => {
       { command: "$0 lint -- --rule 'no-console: off'", description: '# Anything else goes to eslint after --' },
     ],
     /** @param {import('rman').ArgsOf<typeof config, typeof COMMAND>} args */
-    handler: async (args) => {
+    handler: async args => {
       const scope = args.fromRoot ? undefined : repository.currentPackage;
       const paths = args.paths?.length ? args.paths : [scope ? path.relative(repository.dirname, scope.dirname) : '.'];
       /** Nothing is passed unless asked for - see `eslintConcurrency`, where one repository in

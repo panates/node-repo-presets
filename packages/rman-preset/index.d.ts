@@ -1,5 +1,5 @@
-import type { RmanNodeConfig } from 'rman';
 import './node/rmanrc.js';
+import type { RmanNodeConfig } from 'rman';
 
 export type { CopyFilesEntry, CopyFilesOptions } from './node/copy-files.js';
 export { copyFiles } from './node/copy-files.js';

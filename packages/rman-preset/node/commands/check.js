@@ -82,7 +82,7 @@ const config = {
  *
  * @param {import('rman').RmanApplication} app
  */
-export default (app) => {
+export default app => {
   const repository = app.repository;
   return {
     command: COMMAND,
@@ -126,13 +126,13 @@ export default (app) => {
 
       if (args.changed) {
         const status = await repository.listStatus();
-        packages = packages.filter((pkg) => status[pkg.name] !== 'clean');
+        packages = packages.filter(pkg => status[pkg.name] !== 'clean');
       }
 
       /** A package without the entry file has nothing for dpdm to walk, and still has a manifest to
        *  check - so it is scheduled, and the walk alone is skipped. */
       const hasEntry = (/** @type {import('rman').Package} */ pkg) => fs.existsSync(path.resolve(pkg.dirname, entry));
-      const withoutEntry = packages.filter((pkg) => !hasEntry(pkg)).length;
+      const withoutEntry = packages.filter(pkg => !hasEntry(pkg)).length;
 
       if (!packages.length) {
         logger.info(`Nothing to check - every package was filtered out.`);
@@ -175,7 +175,7 @@ export default (app) => {
               if (stream === 'stderr') console.error(line);
             },
           });
-          const line = output.split('\n').find((l) => l.startsWith('{"files"'));
+          const line = output.split('\n').find(l => l.startsWith('{"files"'));
           if (!line) throw loggedError(`dpdm returned nothing for ${pkg.name}`);
           /** @type {{ files: number, cycles: string[][], unresolved: { file: string, request: string }[] }} */
           const result = JSON.parse(line);

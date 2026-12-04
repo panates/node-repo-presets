@@ -1,0 +1,19 @@
+packages:
+  - packages/*
+
+# pnpm holds back any version younger than a day by default. Our own packages are released
+# and used by other repositories on the same day, so this repository takes them at once.
+minimumReleaseAge: 0
+
+# Packages with an install script: true lets pnpm run it, false blocks it. The compiler the tests
+# run on and eslint's module resolver are listed in every repository; the value is the repository's.
+allowBuilds:
+  '@swc/core': true
+  unrs-resolver: true
+
+# glob and minimatch below these versions fall in moderate advisories (GHSA-qxr8-q827-836c,
+# GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4). @netlify/parse-npm-script needs the minimatch 3 API.
+overrides:
+  glob: ^14.0.7
+  minimatch: ^11.0.9
+  '@netlify/parse-npm-script>minimatch': ^3.1.5

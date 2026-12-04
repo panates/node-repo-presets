@@ -13,11 +13,11 @@ Before creating a new issue, do a quick search to see if the problem has been re
 ### How do I setup the project?
 
 1. Fork the repo
-1. Install dependencies: `npm install`
-1. Ensure everything is working: `npm run validate`
+1. Install dependencies with [pnpm](https://pnpm.io): `pnpm install`
+1. Ensure everything is working: `pnpm test` and `pnpm run qc`
 
 ### What's the workflow?
 
-1. Create your feature branch: `git checkout -b my-new-feature`
+1. Create your feature branch from `dev`: `git checkout -b my-new-feature dev`
 1. Write code
-1. Once complete, submit a [pull request on GitHub](https://github.com/panates/node-repo-presets/pulls).
+1. Once complete, submit a [pull request on GitHub](https://github.com/panates/node-repo-presets/pulls) against `dev`.

@@ -1,3 +1,13 @@
+## Handoff note
+
+A note for the next session goes to `.claude/local/handoff.md`. The folder is git-ignored and the note is never committed. A new note replaces the old one.
+
+## Repository
+
+- pnpm workspace (`pnpm-workspace.yaml`, `pnpm-lock.yaml`). `pnpm install`, `pnpm test` (one mocha run over `packages/*/test`), `pnpm run qc` (one ESLint run from the root over everything). CI runs both; the pre-commit hook runs `qc`.
+- Sibling packages depend on each other with `workspace:^`; pnpm writes the real range when it packs. The root lists every tool its own configs import (`eslint`, `globals`, `prettier`, the `@panates/*` presets as `workspace:*`), because pnpm does not hoist undeclared packages.
+- The packages are plain JavaScript published in place: no `src/`, no build, no `private: true`. So `.rmanrc.yml` does not extend `@panates/rman-preset`, whose build compiles `src/` into `build/` and publishes from there, and the repository check's build-layout rules (`skeleton.rman-preset`, `template.packages-name-*`, `distribution.private-source`, the root build scripts) fail here by design.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
