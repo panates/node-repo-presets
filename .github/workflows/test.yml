@@ -57,13 +57,11 @@ jobs:
           # `2` range does not match a prerelease.
           rman-version: '2'
 
-      # **`npm run qc`, not `rman run qc`.** Under rman 2 the monorepo root's own script no longer
-      # counts toward the script being defined - the root contributes only pre/post bookends - so
-      # `rman run qc` fails with `No package defines a "qc" script.` (measured, exit 1), since `qc`
-      # is declared in the root package.json alone. npm runs that root script, which is itself
-      # `rman run lint`, and `lint` *is* declared by the packages.
-      - name: Run qc tests
-        run: npm run qc
+      # One ESLint run from the root covers every package, the root configs and the specs. The
+      # packages' own `lint` scripts (`rman run lint`) skip a package without one, such as
+      # prettier-config, and the files outside the packages.
+      - name: Run linter test
+        run: pnpm run qc
 
       - name: Run unit tests
-        run: npm test
+        run: pnpm test

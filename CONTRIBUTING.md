@@ -13,8 +13,8 @@ Before creating a new issue, do a quick search to see if the problem has been re
 ### How do I setup the project?
 
 1. Fork the repo
-1. Install dependencies: `npm install`
-1. Ensure everything is working: `npm test` and `npm run qc`
+1. Install dependencies with [pnpm](https://pnpm.io): `pnpm install`
+1. Ensure everything is working: `pnpm test` and `pnpm run qc`
 
 ### What's the workflow?
 
