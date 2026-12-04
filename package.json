@@ -1,10 +1,10 @@
 {
   "name": "panates-style",
   "version": "2026.12.4-1257",
-  "private": "true",
+  "private": true,
   "description": "A mostly reasonable approach to JavaScript and TypeScript",
   "workspaces": [
-    "packages/**"
+    "packages/*"
   ],
   "dependencies": {
     "tslib": "^2.9.1"
