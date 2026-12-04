@@ -7,6 +7,7 @@
 /.DS_Store
 /.nyc_output
 /.github
+/.claude
 **/*.md
 /graphify-out
 

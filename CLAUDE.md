@@ -1,3 +1,7 @@
+## Handoff note
+
+A note for the next session goes to `.claude/local/handoff.md`. The folder is git-ignored and the note is never committed. A new note replaces the old one.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
