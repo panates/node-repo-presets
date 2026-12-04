@@ -2,6 +2,10 @@
 
 Panates' [rman](https://github.com/panates/rman) configuration for a TypeScript monorepo.
 
+[![NPM Version][npm-image]][npm-url]
+[![NPM Downloads][downloads-image]][downloads-url]
+[![CI Tests][ci-test-image]][ci-test-url]
+
 > **Renamed from `@panates/rman-node`.** The old name shipped no 1.0, so there is nothing to migrate
 > beyond the name itself: change your `extends` line and the dependency. The old name described the
 > technology rather than what the package is - a preset - and read as a sibling of rman's own
@@ -367,3 +371,10 @@ the current working directory.
 ## Licence
 
 MIT
+
+[npm-image]: https://img.shields.io/npm/v/@panates/rman-preset
+[npm-url]: https://www.npmjs.com/package/@panates/rman-preset
+[downloads-image]: https://img.shields.io/npm/dm/@panates/rman-preset
+[downloads-url]: https://www.npmjs.com/package/@panates/rman-preset
+[ci-test-image]: https://github.com/panates/node-repo-presets/actions/workflows/test.yml/badge.svg
+[ci-test-url]: https://github.com/panates/node-repo-presets/actions/workflows/test.yml
