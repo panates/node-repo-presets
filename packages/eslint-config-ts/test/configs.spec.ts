@@ -37,6 +37,15 @@ export function inc(value: number): number {
       expect(await ruleIds(node, 'src/inc.ts', malformed)).toContain('tsdoc/syntax');
     });
 
+    /** A warning: existing code is full of JSDoc habits the rule cannot fix. */
+    it('reports it as a warning, not an error', async () => {
+      const eslint = new ESLint({ cwd: dir, overrideConfigFile: true, overrideConfig: node });
+      const [result] = await eslint.lintText(malformed, { filePath: path.join(dir, 'src/inc.ts') });
+      const severities = result!.messages.filter((m) => m.ruleId === 'tsdoc/syntax').map((m) => m.severity);
+      expect(severities.length).toBeGreaterThan(0);
+      expect(severities.every((s) => s === 1)).toBe(true);
+    });
+
     it('passes well-formed TSDoc', async () => {
       const wellFormed = malformed.replace('@param value the number', '@param value - The number.');
       expect(await ruleIds(node, 'src/inc.ts', wellFormed)).not.toContain('tsdoc/syntax');
