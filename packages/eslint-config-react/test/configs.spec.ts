@@ -1,13 +1,13 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import nextPlugin15 from '@next/eslint-plugin-next-15';
 import type { Linter } from 'eslint';
 import { ESLint } from 'eslint';
-import nextPlugin15 from '@next/eslint-plugin-next-15';
 import { expect } from 'expect';
-import panatesReact from '../index.js';
 import nextConfig, { coreWebVitals } from '../configs/next.js';
 import viteConfig from '../configs/vite.js';
+import panatesReact from '../index.js';
 
 /**
  * Each config run by a real ESLint over a file, asserting on the rule ids that fire.
@@ -132,8 +132,8 @@ export const Box = forwardRef<HTMLDivElement>(function Box(_props, ref) {
 `;
 
     /**
-     * A library supporting React 18 cannot take React 19's idioms: \`ref\` as an ordinary prop does not
-     * exist there. \`@eslint-react\` gates those rules on \`settings['react-x'].version\`, which is
+     * A library supporting React 18 cannot take React 19's idioms: `ref` as an ordinary prop does not
+     * exist there. `@eslint-react` gates those rules on `settings['react-x'].version`, which is
      * what the README tells a library to set.
      */
     it("leaves React 19's idioms alone when the settings name an older React", async () => {

@@ -401,8 +401,8 @@ describe('@panates/rman-preset: the config a repository inherits', () => {
     });
 
     /**
-     * **The build directory gets a manifest of its own**, so it is a complete package: `node
-     * build/index.js` needs one beside it to pick up `"type": "module"`, and what a release will
+     * **The build directory gets a manifest of its own**, so it is a complete package:
+     * `node build/index.js` needs one beside it to pick up `"type": "module"`, and what a release will
      * contain can be read without running a publish.
      *
      * It never decides what ships. `rman publish` derives its own into the same file and its
@@ -534,7 +534,7 @@ describe('@panates/rman-preset: the config a repository inherits', () => {
      * **The build directory's version constant is rewritten to `package.json`'s version.**
      *
      * Not a replacement for `rman version`, which stamps the *source* and commits it so the tagged
-     * commit records what shipped - and `@v3` releases Version -> Build -> Publish, so the published
+     * commit records what shipped - and `@v3` releases Version, then Build, then Publish, so the published
      * artifact is already right and this changes nothing there. What it is for is the build
      * directory *between* releases, which is what a person debugs: a repository that keeps a
      * placeholder in its source has a `build/` reporting the wrong version until a bespoke postbuild
@@ -773,8 +773,8 @@ describe('@panates/rman-preset: the config a repository inherits', () => {
      * **`compile` is plain `tsc`, and each of the three things it is not was measured wrong.**
      *
      * `tsc -b --noEmit` cannot run at all: in build mode `--noEmit` applies to the whole graph and
-     * TypeScript refuses it for a project something else references - `error TS6310: Referenced
-     * project '...' may not disable emit` on every package with a `references` entry, which is to
+     * TypeScript refuses it for a project something else references -
+     * `error TS6310: Referenced project '...' may not disable emit` on every package with a `references` entry, which is to
      * say every package a project-references monorepo has, the shape this preset is for.
      *
      * `--noEmit` on its own cannot see its siblings: a `references` entry resolves to the referenced
@@ -823,8 +823,8 @@ describe('@panates/rman-preset: the config a repository inherits', () => {
    */
   /**
    * **`rman test` runs the packages' `run.test` hooks around the one root script** - measured missing
-   * on `abisena/syncbridge-iomt`, where `'[*]' run.test.before: npx spm verify` ran under `rman run
-   * test` and never under `rman test`.
+   * on `abisena/syncbridge-iomt`, where `'[*]' run.test.before: npx spm verify` ran under
+   * `rman run test` and never under `rman test`.
    */
   describe("rman test and the packages' run.test hooks", () => {
     /** A root whose `test` script and every hook append one line to `log`, so order is visible. */
@@ -1101,8 +1101,8 @@ describe('@panates/rman-preset: the config a repository inherits', () => {
       const pkg = repo.getPackage('pkg-a')!;
       /** **The CLI from the repository root, the cwd from the package.** `runRman` derives the cli
        *  path from its `cwd`, and a workspace member has no `node_modules/rman` of its own - the
-       *  first draft of this case failed with `Cannot find module .../packages/pkg-a/node_modules/
-       *  rman/cli.js`, which is the fixture's shape rather than anything about the command. */
+       *  first draft of this case failed with
+       *  `Cannot find module .../packages/pkg-a/node_modules/rman/cli.js`, which is the fixture's shape rather than anything about the command. */
       const cli = path.join(repo.dirname, 'node_modules', 'rman', 'cli.js');
       const { stderr } = await promisify(execFile)(process.execPath, [cli, 'test'], {
         cwd: pkg.dirname,
