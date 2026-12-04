@@ -1,5 +1,8 @@
-import tsdoc from 'eslint-plugin-tsdoc';
 import tsEslint from 'typescript-eslint';
+import tsdocSyntax from '../rules/tsdoc-syntax.js';
+
+/** Keeps the rule id `tsdoc/syntax` of eslint-plugin-tsdoc, so existing disable comments still match. */
+const tsdoc = { meta: { name: 'tsdoc' }, rules: { syntax: tsdocSyntax } };
 
 export default [
   ...tsEslint.configs.recommended.map((config) => ({
