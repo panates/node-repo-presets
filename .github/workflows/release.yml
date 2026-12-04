@@ -62,20 +62,11 @@ jobs:
       build_script: 'npm run build'
     # Declared on the calling job because that is what governs a reusable workflow's own
     # permissions. `contents: write` is what `rman version --push` and the GitHub Release need;
-    # `id-token: write` is only used if this repo switches to npm Trusted Publishing, and costs
-    # nothing while NPM_TOKEN is still being passed.
+    # `id-token: write` is the OIDC token npm Trusted Publishing signs in with. No secret is
+    # passed: every @panates package here is registered as a Trusted Publisher on npmjs.com
+    # (repository `panates/node-repo-presets`, workflow `release.yml`, this file), and the
+    # checkout and the version push use the job's own GITHUB_TOKEN. See
+    # https://github.com/panates/github-actions/blob/v3/docs/node-release.md
     permissions:
       id-token: write
       contents: write
-    secrets:
-      # PERSONAL_ACCESS_TOKEN is no longer passed: it became optional in @v3, and this repo has
-      # nothing for it to authenticate - every package publishes to npmjs.org and nothing is
-      # pulled from npm.pkg.github.com. The checkout and the version push use the job's own
-      # GITHUB_TOKEN, which is also why a release does not trigger a second run of itself.
-      #
-      # NPM_TOKEN can be dropped too, once each @panates package is registered as a Trusted
-      # Publisher on npmjs.com - repository `panates/node-repo-presets` (renamed from
-      # panates/javascript on 2026-11-30), workflow filename `release.yml`, which is
-      # *this* file rather than the reusable one it calls. See
-      # https://github.com/panates/github-actions/blob/v3/docs/node-release.md
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
