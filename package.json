@@ -1,6 +1,6 @@
 {
   "name": "panates-style",
-  "version": "2026.12.3-632",
+  "version": "2026.12.4-1257",
   "private": "true",
   "description": "A mostly reasonable approach to JavaScript and TypeScript",
   "workspaces": [
