@@ -36,6 +36,9 @@ jobs:
         )
       )
     uses: ./.github/workflows/test.yml
+    # A called workflow gets no more than its calling job allows, and the tests only read.
+    permissions:
+      contents: read
 
   release:
     needs: test
