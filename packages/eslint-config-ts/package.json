@@ -10,7 +10,8 @@
   },
   "dependencies": {
     "@panates/eslint-config": "^2.5.0",
-    "eslint-plugin-tsdoc": "^0.5.4"
+    "@microsoft/tsdoc": "^0.17.1",
+    "@microsoft/tsdoc-config": "^0.18.3"
   },
   "peerDependencies": {
     "typescript": ">=6 <7",
