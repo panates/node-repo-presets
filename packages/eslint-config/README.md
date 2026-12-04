@@ -5,6 +5,7 @@ ESLint flat config for Panates JavaScript projects, with Prettier formatting che
 [![NPM Version][npm-image]][npm-url]
 [![NPM Downloads][downloads-image]][downloads-url]
 [![CI Tests][ci-test-image]][ci-test-url]
+[![Test Coverage][coveralls-image]][coveralls-url]
 
 For TypeScript use [`@panates/eslint-config-ts`](https://github.com/panates/node-repo-presets/tree/main/packages/eslint-config-ts),
 which builds on this package. It needs ESLint 10.
@@ -48,3 +49,5 @@ project's own Prettier config, for example [`@panates/prettier-config`](https://
 [downloads-url]: https://www.npmjs.com/package/@panates/eslint-config
 [ci-test-image]: https://github.com/panates/node-repo-presets/actions/workflows/test.yml/badge.svg
 [ci-test-url]: https://github.com/panates/node-repo-presets/actions/workflows/test.yml
+[coveralls-image]: https://img.shields.io/coveralls/panates/node-repo-presets/main.svg
+[coveralls-url]: https://coveralls.io/r/panates/node-repo-presets

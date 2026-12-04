@@ -5,6 +5,7 @@ Shared `tsconfig` presets for Panates TypeScript projects.
 [![NPM Version][npm-image]][npm-url]
 [![NPM Downloads][downloads-image]][downloads-url]
 [![CI Tests][ci-test-image]][ci-test-url]
+[![Test Coverage][coveralls-image]][coveralls-url]
 
 ## Install
 
@@ -40,3 +41,5 @@ A build config extends both, for example `"extends": ["@panates/tsconfig/node.js
 [downloads-url]: https://www.npmjs.com/package/@panates/tsconfig
 [ci-test-image]: https://github.com/panates/node-repo-presets/actions/workflows/test.yml/badge.svg
 [ci-test-url]: https://github.com/panates/node-repo-presets/actions/workflows/test.yml
+[coveralls-image]: https://img.shields.io/coveralls/panates/node-repo-presets/main.svg
+[coveralls-url]: https://coveralls.io/r/panates/node-repo-presets

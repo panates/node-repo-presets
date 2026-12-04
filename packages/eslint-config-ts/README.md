@@ -5,6 +5,7 @@ TypeScript rules for Panates' ESLint config, on top of [`@panates/eslint-config`
 [![NPM Version][npm-image]][npm-url]
 [![NPM Downloads][downloads-image]][downloads-url]
 [![CI Tests][ci-test-image]][ci-test-url]
+[![Test Coverage][coveralls-image]][coveralls-url]
 
 For ESLint 10 flat config and TypeScript 6. React projects use [`@panates/eslint-config-react`](https://github.com/panates/node-repo-presets/tree/main/packages/eslint-config-react),
 which builds on this package.
@@ -52,3 +53,5 @@ dependency, whose TypeScript peer stops below 6. Its id and messages are the plu
 [downloads-url]: https://www.npmjs.com/package/@panates/eslint-config-ts
 [ci-test-image]: https://github.com/panates/node-repo-presets/actions/workflows/test.yml/badge.svg
 [ci-test-url]: https://github.com/panates/node-repo-presets/actions/workflows/test.yml
+[coveralls-image]: https://img.shields.io/coveralls/panates/node-repo-presets/main.svg
+[coveralls-url]: https://coveralls.io/r/panates/node-repo-presets

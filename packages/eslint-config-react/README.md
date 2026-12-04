@@ -4,6 +4,11 @@ React rules for Panates' ESLint config, on top of
 [`@panates/eslint-config-ts`](https://github.com/panates/node-repo-presets/tree/main/packages/eslint-config-ts).
 For TypeScript React projects, ESLint 10 and flat config.
 
+[![NPM Version][npm-image]][npm-url]
+[![NPM Downloads][downloads-image]][downloads-url]
+[![CI Tests][ci-test-image]][ci-test-url]
+[![Test Coverage][coveralls-image]][coveralls-url]
+
 | Config                              | For                            | Brings                                                                                                                                                                                  |
 | ----------------------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `configs.react`                     | any React project in a browser | [`@eslint-react`](https://eslint-react.xyz) for components and JSX, React's own [`react-hooks`](https://react.dev/reference/eslint-plugin-react-hooks) for hooks and the React Compiler |
@@ -109,3 +114,12 @@ Without a version in the settings the rule reports nothing.
     plugins: [fileURLToPath(import.meta.resolve('prettier-plugin-tailwindcss'))],
   };
   ```
+
+[npm-image]: https://img.shields.io/npm/v/@panates/eslint-config-react
+[npm-url]: https://www.npmjs.com/package/@panates/eslint-config-react
+[downloads-image]: https://img.shields.io/npm/dm/@panates/eslint-config-react
+[downloads-url]: https://www.npmjs.com/package/@panates/eslint-config-react
+[ci-test-image]: https://github.com/panates/node-repo-presets/actions/workflows/test.yml/badge.svg
+[ci-test-url]: https://github.com/panates/node-repo-presets/actions/workflows/test.yml
+[coveralls-image]: https://img.shields.io/coveralls/panates/node-repo-presets/main.svg
+[coveralls-url]: https://coveralls.io/r/panates/node-repo-presets

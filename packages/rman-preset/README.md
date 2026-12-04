@@ -5,6 +5,7 @@ Panates' [rman](https://github.com/panates/rman) configuration for a TypeScript 
 [![NPM Version][npm-image]][npm-url]
 [![NPM Downloads][downloads-image]][downloads-url]
 [![CI Tests][ci-test-image]][ci-test-url]
+[![Test Coverage][coveralls-image]][coveralls-url]
 
 > **Renamed from `@panates/rman-node`.** The old name shipped no 1.0, so there is nothing to migrate
 > beyond the name itself: change your `extends` line and the dependency. The old name described the
@@ -378,3 +379,5 @@ MIT
 [downloads-url]: https://www.npmjs.com/package/@panates/rman-preset
 [ci-test-image]: https://github.com/panates/node-repo-presets/actions/workflows/test.yml/badge.svg
 [ci-test-url]: https://github.com/panates/node-repo-presets/actions/workflows/test.yml
+[coveralls-image]: https://img.shields.io/coveralls/panates/node-repo-presets/main.svg
+[coveralls-url]: https://coveralls.io/r/panates/node-repo-presets
