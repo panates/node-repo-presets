@@ -8,7 +8,7 @@ on:
         type: boolean
         default: false
 
-  # on git push
+  # A push to main releases
   push:
     branches:
       - main
@@ -19,53 +19,65 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Tells whether the commit came through a pull request, and from which branch
+  source:
+    uses: panates/github-actions/.github/workflows/pr-source.yaml@v3
+    permissions:
+      contents: read
+      pull-requests: read
+
+  # A commit merged from dev was tested on dev and is not tested again
   test:
+    needs: source
     if: >
       !contains(github.event.head_commit.message, 'no-release') &&
       (
         (github.event_name == 'workflow_dispatch' && github.event.inputs.skip-tests != 'true') ||
         (
           github.event_name == 'push' &&
-          !(
-            contains(github.event.head_commit.message, 'no-test') ||
-            (
-              startsWith(github.event.head_commit.message, 'Merge pull request') &&
-              contains(github.event.head_commit.message, '/dev')
-            )
-          )
+          !contains(github.event.head_commit.message, 'no-test') &&
+          needs.source.outputs.head-ref != 'dev'
         )
       )
-    uses: ./.github/workflows/test.yml
-    # A called workflow gets no more than its calling job allows, and the tests only read.
     permissions:
       contents: read
+    uses: ./.github/workflows/test.yml
 
-  release:
-    needs: test
-    # `always()` because `needs` alone would block this whenever `test` is *skipped*, which is the
-    # normal path for a `no-test` commit or a merge from /dev. This one condition replaces the pair
-    # of mirror-image jobs that used to be here - `release_after_test` with `needs: test`, and
-    # `release` with the test condition negated - which meant the release call was written down
-    # twice and the two conditions had to be kept in step by hand.
+  # Sends the released code's coverage to Coveralls under main: the report of dev's test run of the
+  # merged commit, or of this run's own test job. It only warns when it finds no report.
+  coverage:
+    needs: [source, test]
     if: >
       always() && !cancelled() &&
+      needs.source.result == 'success' &&
+      (needs.test.result == 'success' ||
+       (needs.test.result == 'skipped' && needs.source.outputs.head-ref == 'dev'))
+    uses: panates/github-actions/.github/workflows/coverage-publish.yaml@v3
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    with:
+      pr-number: ${{ needs.source.outputs.head-ref == 'dev' && needs.source.outputs.pr-number || '' }}
+
+  release:
+    needs: [source, test]
+    # always(): a skipped test job (merged from dev, or no-test) still releases
+    if: >
+      always() && !cancelled() &&
+      needs.source.result == 'success' &&
       (needs.test.result == 'success' || needs.test.result == 'skipped') &&
       !contains(github.event.head_commit.message, 'no-release')
     uses: panates/github-actions/.github/workflows/node-release.yaml@v3
     with:
-      # **`pnpm run build`, not the default `rman build`.** No package here declares a `build`
-      # script - only the root does, and it is an `echo`. Under rman 2 the monorepo root's own
-      # script no longer counts toward the script being defined, so `rman build` fails outright
-      # with `No package defines a "build" script.` (measured: it failed this repository's first
-      # @v3 release, after Version had already bumped and pushed).
+      # No package declares a `build` script, and rman 2 does not count the root's own script, so
+      # the default `rman build` fails with `No package defines a "build" script.` (measured: it
+      # failed this repository's first @v3 release, after Version had already bumped and pushed).
+      # The root script is only an echo: the packages publish in place.
       build_script: 'pnpm run build'
-    # Declared on the calling job because that is what governs a reusable workflow's own
-    # permissions. `contents: write` is what `rman version --push` and the GitHub Release need;
-    # `id-token: write` is the OIDC token npm Trusted Publishing signs in with. No secret is
-    # passed: every @panates package here is registered as a Trusted Publisher on npmjs.com
-    # (repository `panates/node-repo-presets`, workflow `release.yml`, this file), and the
-    # checkout and the version push use the job's own GITHUB_TOKEN. See
-    # https://github.com/panates/github-actions/blob/v3/docs/node-release.md
+    # The version bump, the tag, the GitHub Release and the merge back into dev write to the repository
     permissions:
-      id-token: write
       contents: write
+      # npm Trusted Publishing (OIDC) signs in with it; every package is registered on npmjs.com
+      # for this repository and release.yml, so no NPM_TOKEN is passed
+      id-token: write
