@@ -18,7 +18,7 @@ describe('@panates/eslint-config-ts', () => {
     const eslint = new ESLint({ cwd: dir, overrideConfigFile: true, overrideConfig: config });
     const [result] = await eslint.lintText(code, { filePath: path.join(dir, file) });
     /** Formatting is the base config's subject, and a temporary directory has no `.prettierrc`. */
-    return result!.messages.map((m) => m.ruleId ?? `fatal: ${m.message}`).filter((id) => id !== 'prettier/prettier');
+    return result!.messages.map(m => m.ruleId ?? `fatal: ${m.message}`).filter(id => id !== 'prettier/prettier');
   }
 
   const malformed = `/**
@@ -41,9 +41,9 @@ export function inc(value: number): number {
     it('reports it as a warning, not an error', async () => {
       const eslint = new ESLint({ cwd: dir, overrideConfigFile: true, overrideConfig: node });
       const [result] = await eslint.lintText(malformed, { filePath: path.join(dir, 'src/inc.ts') });
-      const severities = result!.messages.filter((m) => m.ruleId === 'tsdoc/syntax').map((m) => m.severity);
+      const severities = result!.messages.filter(m => m.ruleId === 'tsdoc/syntax').map(m => m.severity);
       expect(severities.length).toBeGreaterThan(0);
-      expect(severities.every((s) => s === 1)).toBe(true);
+      expect(severities.every(s => s === 1)).toBe(true);
     });
 
     it('passes well-formed TSDoc', async () => {
@@ -72,7 +72,7 @@ export function inc(value: number): number {
         );
         const eslint = new ESLint({ cwd: configDir, overrideConfigFile: true, overrideConfig: node });
         const [result] = await eslint.lintText(custom, { filePath: path.join(configDir, 'src/inc.ts') });
-        expect(result!.messages.map((m) => m.ruleId)).not.toContain('tsdoc/syntax');
+        expect(result!.messages.map(m => m.ruleId)).not.toContain('tsdoc/syntax');
       } finally {
         fs.rmSync(configDir, { recursive: true, force: true });
       }

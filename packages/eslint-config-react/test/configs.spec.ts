@@ -25,7 +25,7 @@ describe('@panates/eslint-config-react', () => {
     const [result] = await eslint.lintText(code, { filePath: path.join(dir, file) });
     /** Formatting is the base config's subject, and a temporary directory has no `.prettierrc`, so
      *  prettier would hold these samples to its defaults rather than this repository's style. */
-    return result!.messages.map((m) => m.ruleId ?? `fatal: ${m.message}`).filter((id) => id !== 'prettier/prettier');
+    return result!.messages.map(m => m.ruleId ?? `fatal: ${m.message}`).filter(id => id !== 'prettier/prettier');
   }
 
   async function ignored(config: Linter.Config[], file: string): Promise<boolean> {
@@ -64,7 +64,7 @@ export function Bad({ on }: { on: boolean }) {
 }
 `,
       );
-      expect(ids.filter((id) => /rules-of-hooks/.test(id ?? ''))).toEqual(['react-hooks/rules-of-hooks']);
+      expect(ids.filter(id => /rules-of-hooks/.test(id ?? ''))).toEqual(['react-hooks/rules-of-hooks']);
     });
 
     it('reports an effect dependency left out - once, though both plugins have the rule', async () => {
@@ -81,7 +81,7 @@ export function Effect({ id }: { id: string }) {
 }
 `,
       );
-      expect(ids.filter((id) => /exhaustive-deps/.test(id))).toEqual(['react-hooks/exhaustive-deps']);
+      expect(ids.filter(id => /exhaustive-deps/.test(id))).toEqual(['react-hooks/exhaustive-deps']);
     });
 
     /** A bundler resolves `./Button` - the base config's `.js` rule is Node's and is off here. */
@@ -173,7 +173,7 @@ export function useThing(on: boolean) {
 }
 `,
           )
-        ).filter((id) => id === 'panates-react/inert').length;
+        ).filter(id => id === 'panates-react/inert').length;
 
       it('reports an expression and the bare shorthand below React 19', async () => {
         const react18 = withReact('18.0.0');

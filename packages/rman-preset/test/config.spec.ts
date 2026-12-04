@@ -33,8 +33,8 @@ function buildScript(repo: Repository, name = 'pkg-a'): RmanConfig.RunScriptOpti
 function stepsOf(value: unknown): (string | RunStepFn)[] {
   const items = Array.isArray(value) ? value : [value];
   return items
-    .filter((item) => item !== undefined && item !== null && item !== '')
-    .map((item) =>
+    .filter(item => item !== undefined && item !== null && item !== '')
+    .map(item =>
       typeof item === 'object' ? ((item as RunStepObject).command as string | RunStepFn) : (item as string | RunStepFn),
     );
 }
@@ -48,7 +48,7 @@ function stepsOf(value: unknown): (string | RunStepFn)[] {
 function stepFn(value: unknown): RunStepFn {
   const steps = stepsOf(value);
   if (steps.length !== 1 || typeof steps[0] !== 'function') {
-    throw new Error(`expected one function step, got ${steps.length} (${steps.map((s) => typeof s).join(', ')})`);
+    throw new Error(`expected one function step, got ${steps.length} (${steps.map(s => typeof s).join(', ')})`);
   }
   return steps[0];
 }
@@ -68,7 +68,7 @@ function afterHook(
   name = 'pkg-a',
 ): (ctx: { pkg: unknown; repository: unknown; runBin?: RunStepContext['runBin'] }) => Promise<void> {
   const step = stepFn(buildScript(repo, name).after) as unknown as (ctx: object) => Promise<void>;
-  return (ctx) => step({ runBin: noOutDir, ...ctx });
+  return ctx => step({ runBin: noOutDir, ...ctx });
 }
 
 const noOutDir: RunStepContext['runBin'] = async () => ({ code: 0, output: '{"compilerOptions":{}}' });
@@ -106,8 +106,8 @@ function commandEntries(repo: Repository): CommandEntry[] {
 function declaredCommand(repo: Repository, name: string): any {
   const found = commandEntries(repo)
     .filter((entry): entry is Exclude<CommandEntry, string> => typeof entry !== 'string')
-    .map((entry) => (typeof entry === 'function' ? entry(repo.app) : entry))
-    .find((meta) => meta.command!.split(/\s+/)[0] === name);
+    .map(entry => (typeof entry === 'function' ? entry(repo.app) : entry))
+    .find(meta => meta.command!.split(/\s+/)[0] === name);
   if (!found) throw new Error(`No declared command named "${name}"`);
   return found;
 }
@@ -115,7 +115,7 @@ function declaredCommand(repo: Repository, name: string): any {
 function declaredCommandNames(repo: Repository): string[] {
   return commandEntries(repo)
     .filter((entry): entry is Exclude<CommandEntry, string> => typeof entry !== 'string')
-    .map((entry) => (typeof entry === 'function' ? entry(repo.app) : entry).command!.split(/\s+/)[0]);
+    .map(entry => (typeof entry === 'function' ? entry(repo.app) : entry).command!.split(/\s+/)[0]);
 }
 
 /**
@@ -191,7 +191,7 @@ describe('@panates/rman-preset: the config a repository inherits', () => {
      */
     it('brings the npm publish target', async () => {
       const repo = await repositoryFor();
-      expect([...repo.app.publishTargets].map((t) => t.name)).toContain('npm');
+      expect([...repo.app.publishTargets].map(t => t.name)).toContain('npm');
     });
   });
 
@@ -200,7 +200,7 @@ describe('@panates/rman-preset: the config a repository inherits', () => {
       const repo = await repositoryFor();
       const include = repo.getPackage('pkg-a')?.config.clean?.include as string[];
       expect(include).toEqual(expect.arrayContaining(['build', '*.tsbuildinfo']));
-      expect(include.some((entry) => entry.endsWith(`coverage/pkg-a`))).toBe(true);
+      expect(include.some(entry => entry.endsWith(`coverage/pkg-a`))).toBe(true);
     });
 
     /**
@@ -224,7 +224,7 @@ describe('@panates/rman-preset: the config a repository inherits', () => {
       const include = repo.config.clean?.include as string[];
       expect(include).not.toContain('build');
       expect(include).not.toContain('*.tsbuildinfo');
-      expect(include.some((entry) => entry.endsWith('coverage'))).toBe(true);
+      expect(include.some(entry => entry.endsWith('coverage'))).toBe(true);
     });
   });
 
@@ -713,7 +713,7 @@ describe('@panates/rman-preset: the config a repository inherits', () => {
       const root = repo.rootPackage.config.run?.build as RmanConfig.RunScriptOptions;
       expect(stepsOf(root.before)).toEqual(['rman lint']);
 
-      const lint = (buildScript(repo).before as RunStepObject[]).find((s) => s.command === 'rman lint')!;
+      const lint = (buildScript(repo).before as RunStepObject[]).find(s => s.command === 'rman lint')!;
       const decide = lint.if as (ctx: object) => boolean;
       expect(typeof decide).toBe('function');
       expect(decide({ repository: { monorepo: true }, scopedTo: undefined })).toBe(false);
@@ -759,7 +759,7 @@ describe('@panates/rman-preset: the config a repository inherits', () => {
       const repo = await repositoryFor();
       const build = buildScript(repo);
       const topoOf = (value: unknown) =>
-        (Array.isArray(value) ? value : [value]).map((item) => (item as RunStepObject | undefined)?.topo);
+        (Array.isArray(value) ? value : [value]).map(item => (item as RunStepObject | undefined)?.topo);
 
       expect(build.topo).toBe(true);
       expect(topoOf(build.exec)).toEqual([undefined]);
@@ -801,9 +801,9 @@ describe('@panates/rman-preset: the config a repository inherits', () => {
        *  ordered where `check`, which reads only a package's own sources, is not. Said at the
        *  script; its one step is unmarked and so waits before it. */
       expect(compile.topo).toBe(true);
-      expect(
-        (Array.isArray(compile.exec) ? compile.exec : [compile.exec]).map((s) => (s as RunStepObject).topo),
-      ).toEqual([undefined]);
+      expect((Array.isArray(compile.exec) ? compile.exec : [compile.exec]).map(s => (s as RunStepObject).topo)).toEqual(
+        [undefined],
+      );
     });
   });
 
@@ -897,7 +897,7 @@ describe('@panates/rman-preset: the config a repository inherits', () => {
      */
     it('declares them, rather than shipping hand-written builders', async () => {
       const repo = await repositoryFor();
-      expect(commandEntries(repo).every((entry) => typeof entry === 'function')).toBe(true);
+      expect(commandEntries(repo).every(entry => typeof entry === 'function')).toBe(true);
     });
 
     /**
@@ -1071,7 +1071,7 @@ describe('@panates/rman-preset: the config a repository inherits', () => {
       const repo = await repositoryFor();
       const { stdout } = await runRman(repo.dirname, '--help');
 
-      const rows = stdout.split('\n').filter((l) => /^\s+rman test\b/.test(l));
+      const rows = stdout.split('\n').filter(l => /^\s+rman test\b/.test(l));
       expect(rows).toHaveLength(1);
       expect(rows[0]).toContain('package you are in');
     });
@@ -1131,7 +1131,7 @@ describe('@panates/rman-preset: the config a repository inherits', () => {
      */
     it('declares no glob, so an inheriting repository keeps its own .rman directory', async () => {
       const repo = await repositoryFor({ files: { '.rman/hello.mjs': HELLO_COMMAND } });
-      expect(commandEntries(repo).filter((entry) => typeof entry === 'string')).toEqual([]);
+      expect(commandEntries(repo).filter(entry => typeof entry === 'string')).toEqual([]);
 
       const { stdout } = await runRman(repo.dirname, '--help');
       expect(stdout).toMatch(/\bhello\b/);

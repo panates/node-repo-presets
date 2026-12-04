@@ -75,8 +75,6 @@ for (const deps of Object.values(tree)) {
 }
 
 /** Paths relative to the package, as dpdm's own output prints them. */
-const cycles = dpdm
-  .parseCircular(tree, true)
-  .map((cycle) => cycle.map((id) => path.relative(cwd, path.resolve(cwd, id))));
+const cycles = dpdm.parseCircular(tree, true).map(cycle => cycle.map(id => path.relative(cwd, path.resolve(cwd, id))));
 
 process.stdout.write(JSON.stringify({ files: Object.keys(tree).length, cycles, unresolved }) + '\n');

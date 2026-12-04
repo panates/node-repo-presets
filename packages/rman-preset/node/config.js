@@ -240,7 +240,7 @@ function tsconfigFor(pkg) {
 /** The tsconfig a build compiles `pkg` with - the first of the three names that exists - or
  *  `undefined` when it has none. */
 function findTsconfig(pkg) {
-  return TSCONFIG_CANDIDATES.map((name) => path.join(pkg.dirname, name)).find(fs.existsSync);
+  return TSCONFIG_CANDIDATES.map(name => path.join(pkg.dirname, name)).find(fs.existsSync);
 }
 
 const TSCONFIG_CANDIDATES = ['tsconfig-build.json', 'tsconfig.build.json', 'tsconfig.json'];

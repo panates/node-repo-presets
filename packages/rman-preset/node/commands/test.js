@@ -67,7 +67,7 @@ const positionals = {
  * every package's hooks apply (the whole suite tests all of them), in a package its own; `skip`,
  * `run.<script>.skip` and `run.<script>.if` decide as they do for `run`. The `before`s run at once,
  * since each is that package's alone, and a failing one stops the run before the script starts. */
-export default (app) => {
+export default app => {
   const repository = app.repository;
   return {
     command: COMMAND,
@@ -82,7 +82,7 @@ export default (app) => {
       { command: '$0 run test', description: '# The old meaning: every package that defines one' },
     ],
     /** @param {import('rman').ArgsOf<typeof config, typeof COMMAND>} args */
-    handler: async (args) => {
+    handler: async args => {
       /** `undefined` at the root, which is where the whole suite lives. */
       const pkg = repository.currentPackage ?? repository.rootPackage;
       const script = args.script || 'test';
@@ -157,11 +157,11 @@ async function evaluate(repository, pkg, raw, statusCache) {
  */
 async function runHooks(packages, script, slot) {
   const jobs = packages
-    .map((p) => ({
+    .map(p => ({
       pkg: p,
       steps: RunService.normalizeScriptValue(RunService.getConfig(p, script)[slot], `run.${script}.${slot}`),
     }))
-    .filter((j) => j.steps.length);
+    .filter(j => j.steps.length);
   const failures = [];
   let next = 0;
   const worker = async () => {

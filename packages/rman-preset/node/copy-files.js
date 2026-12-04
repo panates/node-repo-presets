@@ -58,7 +58,7 @@ export function copyFiles(entries, { into, lookIn = [process.cwd()] }) {
     /** Resolved as `<base>/<matched path>`, so a glob is matched where the source was found. */
     const matches = [];
     for (const source of sources) {
-      const base = lookupDirs.find((d) => fs.existsSync(path.resolve(d, source)));
+      const base = lookupDirs.find(d => fs.existsSync(path.resolve(d, source)));
       if (base) {
         matches.push({ base, rel: source });
         continue;
@@ -112,6 +112,6 @@ function parseCopyEntry(entry) {
 function splitSources(text) {
   return text
     .split(',')
-    .map((s) => s.trim())
+    .map(s => s.trim())
     .filter(Boolean);
 }

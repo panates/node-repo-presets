@@ -5,7 +5,7 @@ import tsdocSyntax from '../rules/tsdoc-syntax.js';
 const tsdoc = { meta: { name: 'tsdoc' }, rules: { syntax: tsdocSyntax } };
 
 export default [
-  ...tsEslint.configs.recommended.map((config) => ({
+  ...tsEslint.configs.recommended.map(config => ({
     ...config,
     files: ['**/*.{ts,tsx,mts,cts}'],
   })),

@@ -31,7 +31,7 @@ const config = runOptions;
  * **Why the preset rather than rman itself.** `build` and `test` are core because every ecosystem
  * has them; `compile` is this organization's step between a type-check and a bundle, so it belongs
  * with the rest of the Node toolchain the preset contributes. */
-export default (app) => {
+export default app => {
   const repository = app.repository;
   return {
     command: COMMAND,
@@ -45,7 +45,7 @@ export default (app) => {
       { command: '$0 compile --changed', description: '# Only what was touched' },
     ],
     /** @param {import('rman').ArgsOf<typeof config, typeof COMMAND>} args */
-    handler: async (args) => {
+    handler: async args => {
       await assertAllowedBranch(repository, readBranchGuardOptions(args));
       await app.getService('run').runScript('compile', { ...readRunOptions(args), commandName: 'compile' });
     },

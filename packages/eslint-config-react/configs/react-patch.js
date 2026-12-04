@@ -16,8 +16,8 @@ const reactHooksRecommended = reactHooks.configs.flat.recommended;
  */
 const duplicatesOff = Object.fromEntries(
   Object.keys(eslintReactRecommended.rules)
-    .filter((rule) => `react-hooks/${rule.replace('@eslint-react/', '')}` in reactHooksRecommended.rules)
-    .map((rule) => [rule, 'off']),
+    .filter(rule => `react-hooks/${rule.replace('@eslint-react/', '')}` in reactHooksRecommended.rules)
+    .map(rule => [rule, 'off']),
 );
 
 /**
