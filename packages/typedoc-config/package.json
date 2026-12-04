@@ -1,0 +1,68 @@
+{
+  "name": "@panates/typedoc-config",
+  "version": "1.0.0",
+  "description": "Shared TypeDoc options, member order plugin and Docusaurus styles for Panates API references",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./member-order": {
+      "types": "./member-order.d.ts",
+      "default": "./member-order.js"
+    },
+    "./typedoc.json": "./typedoc.json",
+    "./docusaurus.css": "./docusaurus.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "member-order.js",
+    "member-order.d.ts",
+    "typedoc.json",
+    "docusaurus.css"
+  ],
+  "peerDependencies": {
+    "docusaurus-plugin-typedoc": ">=1.4",
+    "typedoc": "^0.28",
+    "typedoc-plugin-markdown": "^4"
+  },
+  "peerDependenciesMeta": {
+    "docusaurus-plugin-typedoc": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-markdown": "^4.14.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "Panates",
+  "license": "MIT",
+  "homepage": "https://github.com/panates/node-repo-presets/tree/main/packages/typedoc-config",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/panates/node-repo-presets.git",
+    "directory": "./packages/typedoc-config"
+  },
+  "bugs": {
+    "url": "https://github.com/panates/node-repo-presets/issues"
+  },
+  "keywords": [
+    "typedoc",
+    "typedoc-config",
+    "docusaurus",
+    "api-reference",
+    "panates"
+  ],
+  "contributors": [
+    "Eray Hanoglu <e.hanoglu@panates.com>",
+    "Ilker Gurelli <i.gurelli@panates.com>",
+    "Onur Tokel <o.tokel@panates.com>",
+    "Bircan Yuruk <b.yuruk@panates.com>"
+  ]
+}
