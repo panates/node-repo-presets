@@ -5,6 +5,7 @@
     "moduleResolution": "nodenext",
     "lib": ["esnext", "esnext.disposable"],
     "strict": true,
+    "types": ["node"],
     "noEmit": true
   },
   "files": ["index.ts"]
