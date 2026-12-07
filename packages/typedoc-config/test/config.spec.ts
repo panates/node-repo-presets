@@ -60,6 +60,56 @@ describe('@panates/typedoc-config', () => {
     });
   });
 
+  describe('excludeInheritedFrom', () => {
+    /** The headings of a page's sections and members, in page order. */
+    const headings = (page: string) => [...page.matchAll(/^###? (.+)$/gm)].map(m => m[1].replaceAll('\\', ''));
+
+    it('leaves out what a class inherits from @types/node, keeping its own members and the constructor', async () => {
+      await render(typedocOptions({ out: tmp, plugin: ['typedoc-plugin-markdown'] }));
+
+      expect(headings(read(tmp, 'classes/Emitter.md'))).toEqual([
+        'Extends',
+        'Constructors',
+        'Constructor',
+        'Methods',
+        'on()',
+        'send()',
+      ]);
+      // Inherited from a class of the documented package: kept
+      expect(methods(read(tmp, 'classes/ChildPool.md'))).toEqual(
+        expect.arrayContaining(['end()', 'query()', 'reset()']),
+      );
+    });
+
+    it("leaves out Readable's properties, methods and statics, and keeps a category of its own", async () => {
+      await render(typedocOptions({ out: tmp, plugin: ['typedoc-plugin-markdown'] }));
+
+      const rows = read(tmp, 'classes/Rows.md');
+      expect(headings(rows)).toEqual([
+        'Extends',
+        'Constructors',
+        'Constructor',
+        'Counters',
+        'count',
+        'Other',
+        'close()',
+      ]);
+    });
+
+    it('leaves an interface its members inherited from Node', async () => {
+      await render(typedocOptions({ out: tmp, plugin: ['typedoc-plugin-markdown'] }));
+
+      const options = read(tmp, 'interfaces/ConnectOptions.md');
+      expect(options).toContain('`database?`');
+      expect(options).toContain('`port`');
+    });
+
+    it("keeps Node's members when the list is empty", async () => {
+      await render(typedocOptions({ out: tmp, plugin: ['typedoc-plugin-markdown'], excludeInheritedFrom: [] }));
+      expect(methods(read(tmp, 'classes/Emitter.md'))).toEqual(expect.arrayContaining(['emit()', 'addListener()']));
+    });
+  });
+
   describe('typedoc.json', () => {
     it('holds the same options as index.js', () => {
       const json = JSON.parse(fs.readFileSync(path.join(packageDir, 'typedoc.json'), 'utf8'));
@@ -77,6 +127,7 @@ describe('@panates/typedoc-config', () => {
       const pool = read(path.join(tmp, 'api'), 'classes/Pool.md');
       expect(methods(pool)).toEqual(ORDER);
       expect(pool.startsWith('---')).toBe(false);
+      expect(methods(read(path.join(tmp, 'api'), 'classes/Emitter.md'))).toEqual(['Constructor', 'on()', 'send()']);
       expect(app.options.getValue('parametersFormat')).toBe('htmlTable');
       // Hidden is used by Pool.query but not exported
       expect(app.logger.warningCount).toBeGreaterThan(0);

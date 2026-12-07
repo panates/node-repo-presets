@@ -11,12 +11,69 @@
  * also gets Docusaurus sidebar frontmatter: deprecated pages come after the others in their folder
  * and carry the `api-deprecated` class, which `docusaurus.css` turns into a warning icon. Their
  * page title loses the `~~` strike-through, which the sidebar would show literally.
+ *
+ * Inherited members: a member a class inherits from a package named in `excludeInheritedFrom`
+ * (default `['@types/node']`) is left out, so a class extending `EventEmitter` or `Readable` does
+ * not list Node's members. Members the class declares or overrides itself stay, and so do
+ * constructors, since a class with none of its own is built through its base's.
  */
-import { ParameterType, RendererEvent } from 'typedoc';
+import { Converter, ParameterType, ReflectionKind, RendererEvent } from 'typedoc';
 import { MarkdownPageEvent } from 'typedoc-plugin-markdown';
 
 /** The name of the option that turns the Docusaurus sidebar frontmatter on. */
 export const SIDEBAR_FRONTMATTER_OPTION = 'apiSidebarFrontmatter';
+
+/** The name of the option that lists the packages whose inherited members are left out. */
+export const EXCLUDE_INHERITED_OPTION = 'excludeInheritedFrom';
+
+/**
+ * The package a reflection's declaration comes from, read from its symbol, or from its first
+ * signature's for a method. TypeDoc records it even with `disableSources`.
+ *
+ * @param {import('typedoc').ProjectReflection} project - The project
+ * @param {import('typedoc').DeclarationReflection} r - The reflection
+ * @returns {string | undefined} The package name, or `undefined` when TypeDoc has none
+ */
+const packageOf = (project, r) =>
+  [r, r.signatures?.[0], r.getSignature, r.setSignature]
+    .map(item => item && project.getSymbolIdFromReflection(item)?.packageName)
+    .find(Boolean);
+
+/**
+ * Removes the members classes inherit from the given packages, except constructors. Interfaces keep
+ * theirs: an interface extending a Node options type is a list of what the caller may pass.
+ *
+ * @param {import('typedoc').ProjectReflection} project - The project
+ * @param {string[]} packages - The package names
+ */
+const removeInherited = (project, packages) => {
+  if (!packages.length) return;
+  // Members only, not their signatures, and all found before any is removed: removing a method
+  // removes its signatures, which `packageOf` reads.
+  const inherited = Object.values(project.reflections).filter(
+    r =>
+      r.isDeclaration() &&
+      r.inheritedFrom &&
+      r.parent?.kindOf(ReflectionKind.Class) &&
+      !r.kindOf(ReflectionKind.Constructor),
+  );
+  const excluded = new Set(inherited.filter(r => packages.includes(packageOf(project, r))));
+  if (!excluded.size) return;
+  const parents = new Set([...excluded].map(r => r.parent));
+  for (const r of excluded) project.removeReflection(r);
+  // TypeDoc has built the groups and categories by now, and removeReflection leaves them as they are
+  const prune = list => list?.filter(entry => !excluded.has(entry));
+  for (const parent of parents) {
+    for (const group of parent.groups ?? []) {
+      group.children = prune(group.children);
+      for (const category of group.categories ?? []) category.children = prune(category.children);
+      group.categories = group.categories?.filter(category => category.children.length);
+    }
+    parent.groups = parent.groups?.filter(group => group.children.length || group.categories?.length);
+    for (const category of parent.categories ?? []) category.children = prune(category.children);
+    parent.categories = parent.categories?.filter(category => category.children.length);
+  }
+};
 
 const isSymbolKey = r => r.name.startsWith('[');
 const hasDeprecatedTag = r => Boolean(r?.comment?.getTag('@deprecated'));
@@ -67,6 +124,20 @@ export function load(app) {
     type: ParameterType.Boolean,
     defaultValue: false,
   });
+
+  app.options.addDeclaration({
+    name: EXCLUDE_INHERITED_OPTION,
+    help: '[@panates/typedoc-config] Leave out the members classes inherit from these packages. Constructors and interface members stay.',
+    type: ParameterType.Array,
+    defaultValue: ['@types/node'],
+  });
+
+  // Last in the resolve step, once TypeDoc has marked every inherited member
+  app.converter.on(
+    Converter.EVENT_RESOLVE_END,
+    context => removeInherited(context.project, app.options.getValue(EXCLUDE_INHERITED_OPTION)),
+    -1000,
+  );
 
   app.renderer.on(MarkdownPageEvent.END, page => {
     if (!app.options.getValue(SIDEBAR_FRONTMATTER_OPTION)) return;

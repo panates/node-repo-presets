@@ -5,6 +5,11 @@ import type { PluginOptions } from 'typedoc-plugin-markdown';
 export type TypedocOptionsInput = Partial<TypeDocOptions & PluginOptions> & {
   /** Write Docusaurus sidebar frontmatter: deprecated pages last, with the `api-deprecated` class. */
   apiSidebarFrontmatter?: boolean;
+  /**
+   * Leave out the members classes inherit from these packages. Constructors, the members a class
+   * declares or overrides itself, and interface members stay. Default `['@types/node']`; `[]` keeps everything.
+   */
+  excludeInheritedFrom?: string[];
 };
 
 /** The absolute path of the member order plugin. */
