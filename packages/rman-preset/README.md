@@ -231,12 +231,12 @@ packages: [gateway]
 Every package the Cargo platform claims then has these `run` scripts, so `rman run lint` checks it
 in CI:
 
-| Script   | Command                                                                                                                         |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Script   | Command                                                                                                                                    |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | `lint`   | `cargo clippy --all-targets --locked -- -D warnings && cargo fmt --all --check && RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --locked` |
-| `format` | `cargo fmt --all`                                                                                                               |
-| `build`  | `cargo build --release --locked`                                                                                                |
-| `clean`  | `cargo clean`                                                                                                                   |
+| `format` | `cargo fmt --all`                                                                                                                          |
+| `build`  | `cargo build --release --locked`                                                                                                           |
+| `clean`  | `cargo clean`                                                                                                                              |
 
 - **`lint` builds the docs**, because rustdoc's own lints (a broken intra-doc link, a bare URL) run
   only there. Clippy does not report them.
