@@ -67,3 +67,9 @@ export interface ConnectOptions extends TcpSocketConnectOpts {
   /** The database name. */
   database?: string;
 }
+
+/** A namespace at the top of the package: written to namespaces/, beside the other kinds. */
+export namespace tags {
+  /** The default tag. */
+  export const initial = 'none';
+}

@@ -50,6 +50,8 @@ export function typedocOptions(options = {}) {
     ...defaults,
     out,
     plugin: [memberOrderPlugin, ...plugin],
+    // The member order plugin's router: top-level namespaces in namespaces/, beside the other kinds
+    router: 'panates',
     apiSidebarFrontmatter: true,
     ...rest,
   };

@@ -60,6 +60,27 @@ describe('@panates/typedoc-config', () => {
     });
   });
 
+  describe('Docusaurus sidebar categories', () => {
+    const category = (out: string, folder: string) =>
+      JSON.parse(fs.readFileSync(path.join(out, folder, '_category_.json'), 'utf8'));
+
+    it('labels and orders every kind folder, and puts a top-level namespace in namespaces/', async () => {
+      await render(typedocOptions({ out: tmp, plugin: ['typedoc-plugin-markdown'] }));
+
+      expect(category(tmp, 'namespaces')).toEqual({ label: 'Namespaces', position: 2 });
+      expect(category(tmp, 'classes')).toEqual({ label: 'Classes', position: 4 });
+      expect(category(tmp, 'interfaces')).toEqual({ label: 'Interfaces', position: 5 });
+      expect(category(tmp, 'namespaces/tags/variables')).toEqual({ label: 'Variables', position: 7 });
+      // The output folder's own category only when a position is given
+      expect(fs.existsSync(path.join(tmp, '_category_.json'))).toBe(false);
+    });
+
+    it('places the reference itself with apiSidebarPosition', async () => {
+      await render(typedocOptions({ out: tmp, plugin: ['typedoc-plugin-markdown'], apiSidebarPosition: 11 }));
+      expect(category(tmp, '.')).toEqual({ label: 'API Reference', position: 11 });
+    });
+  });
+
   describe('excludeInheritedFrom', () => {
     /** The headings of a page's sections and members, in page order. */
     const headings = (page: string) => [...page.matchAll(/^###? (.+)$/gm)].map(m => m[1].replaceAll('\\', ''));
@@ -131,6 +152,8 @@ describe('@panates/typedoc-config', () => {
       expect(app.options.getValue('parametersFormat')).toBe('htmlTable');
       // Hidden is used by Pool.query but not exported
       expect(app.logger.warningCount).toBeGreaterThan(0);
+      // No Docusaurus files on this route, and the markdown plugin's own folders
+      expect(fs.existsSync(path.join(tmp, 'api', 'classes', '_category_.json'))).toBe(false);
     });
   });
 });
