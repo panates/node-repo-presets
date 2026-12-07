@@ -16,7 +16,7 @@
     "@panates/prettier-config": "workspace:*",
     "@panates/tsconfig": "workspace:*",
     "@swc-node/register": "^1.12.1",
-    "@swc/core": "^1.16.22",
+    "@swc/core": "^1.16.30",
     "@swc/helpers": "^0.5.24",
     "@types/mocha": "^10.0.10",
     "@types/node": "^26.6.11",

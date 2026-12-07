@@ -69,7 +69,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@npmcli/package-json": "^8.0.0",
+    "@npmcli/package-json": "^8.0.1",
     "tinyglobby": "^0.2.17"
   },
   "types": "./index.d.ts",
@@ -77,6 +77,6 @@
     "dpdm": "^4.3.0",
     "eslint": "^10.16.0",
     "prettier": "^3.10.2",
-    "rman": "^2.47.4"
+    "rman": "^2.49.0"
   }
 }
