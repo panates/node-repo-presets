@@ -35,7 +35,7 @@ export default app => {
   const repository = app.repository;
   return {
     command: COMMAND,
-    platform: 'node',
+    platforms: ['node'],
     describe: 'Alias for "run compile"',
     configKeys: ['run.compile'],
     config,

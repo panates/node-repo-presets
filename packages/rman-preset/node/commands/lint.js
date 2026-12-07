@@ -101,7 +101,7 @@ export default app => {
   const repository = app.repository;
   return {
     command: COMMAND,
-    platform: 'node',
+    platforms: ['node'],
     describe: 'Lints the repository with eslint, or the package it is run inside (--fix to apply the fixable ones)',
     /** Everything after `--` goes to eslint untouched - see the handler. */
     parserConfiguration: { 'populate--': true },
