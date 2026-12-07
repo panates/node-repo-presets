@@ -86,7 +86,7 @@ export default app => {
   const repository = app.repository;
   return {
     command: COMMAND,
-    platform: 'node',
+    platforms: ['node'],
     describe: 'Checks each package: package.json as npm will publish it, and circular dependencies with dpdm',
     config,
     examples: [

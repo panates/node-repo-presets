@@ -5,6 +5,7 @@ A note for the next session goes to `.claude/local/handoff.md`. The folder is gi
 ## Repository
 
 - pnpm workspace (`pnpm-workspace.yaml`, `pnpm-lock.yaml`). `pnpm install`, `pnpm test` (one mocha run over `packages/*/test`), `pnpm run qc` (one ESLint run from the root over everything). CI runs both; the pre-commit hook runs `qc`.
+- Before a release that changes a package's markdown, run `npx prettier . --check` inside that package. Its `prepublishOnly` runs the check from the package directory, and there it rejected a README table that passed from the root (same prettier, same `.prettierrc`), so `@panates/rman-preset` 2.3.0 failed at publish while CI's `test` and `qc` passed.
 - Sibling packages depend on each other with `workspace:^`; pnpm writes the real range when it packs. The root lists every tool its own configs import (`eslint`, `globals`, `prettier`, the `@panates/*` presets as `workspace:*`), because pnpm does not hoist undeclared packages.
 - The packages are plain JavaScript published in place: no `src/`, no build, no `private: true`. So `.rmanrc.yml` does not extend `@panates/rman-preset`, whose build compiles `src/` into `build/` and publishes from there, and the repository check's build-layout rules (`skeleton.rman-preset`, `template.packages-name-*`, `distribution.private-source`, the root build scripts) fail here by design.
 

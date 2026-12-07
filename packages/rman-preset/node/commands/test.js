@@ -71,7 +71,7 @@ export default app => {
   const repository = app.repository;
   return {
     command: COMMAND,
-    platform: 'node',
+    platforms: ['node'],
     describe: "Runs the test script of the package you are in (the repository's own at the root)",
     config,
     positionals,
