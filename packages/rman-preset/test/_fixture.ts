@@ -21,6 +21,9 @@ export interface FixtureOptions {
   noTsconfig?: boolean;
   /** The root `.rmanrc.yml`. Defaults to nothing but the `extends`. */
   rmanrc?: string;
+  /** No root `package.json` and no `pkg-a`: a repository that is not an npm one, such as a Rust
+   *  workspace whose root holds a `Cargo.toml` (passed in `files`). `packages` is ignored. */
+  noNodeRoot?: boolean;
 }
 
 const dirs: string[] = [];
@@ -29,7 +32,9 @@ export function fixtureDir(options: FixtureOptions = {}): string {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'panates-rman-preset-'));
   dirs.push(dir);
 
-  write(dir, 'package.json', JSON.stringify({ name: 'root', private: true, workspaces: ['packages/*'] }));
+  if (!options.noNodeRoot) {
+    write(dir, 'package.json', JSON.stringify({ name: 'root', private: true, workspaces: ['packages/*'] }));
+  }
   write(dir, '.rmanrc.yml', options.rmanrc ?? `extends: '${PACKAGE_NAME}'\n`);
 
   /**
@@ -52,7 +57,7 @@ export function fixtureDir(options: FixtureOptions = {}): string {
   fs.symlinkSync(PACKAGE_ROOT, path.join(modules, PACKAGE_NAME));
   fs.symlinkSync(resolvePackage('rman'), path.join(modules, 'rman'));
 
-  for (const name of ['pkg-a', ...(options.packages ?? [])]) {
+  for (const name of options.noNodeRoot ? [] : ['pkg-a', ...(options.packages ?? [])]) {
     write(dir, `packages/${name}/package.json`, JSON.stringify({ name, version: '1.0.0' }));
     /** Every package gets one, because the build step throws when a package has none -
      *  deliberately, so `tsc -b` is never left with no argument. It throws when `build` *runs*
