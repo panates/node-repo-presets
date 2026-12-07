@@ -15,6 +15,7 @@
     "index.js",
     "index.d.ts",
     "node",
+    "cargo",
     "README.md",
     "LICENSE"
   ],
@@ -54,7 +55,9 @@
     "typescript",
     "styleguide",
     "release",
-    "workspaces"
+    "workspaces",
+    "cargo",
+    "rust"
   ],
   "contributors": [
     "Eray Hanoglu <e.hanoglu@panates.com>",

@@ -217,6 +217,55 @@ run:
 A failing lint then leaves `0 succeeded, 1 failed, 2 skipped` and nothing compiled (measured), which
 is the same guarantee for a fraction of the work.
 
+## Cargo packages
+
+A Rust workspace gets its scripts from this preset too. Load rman's Cargo platform next to it, which
+needs rman 2.47 or newer (an older rman has no `rman:cargo`, and the block below then does nothing):
+
+```yaml
+# .rmanrc.yml - a pnpm repository with a Rust workspace in gateway/
+extends: ['@panates/rman-preset', 'rman:node', 'rman:cargo']
+packages: [gateway]
+```
+
+Every package the Cargo platform claims then has these `run` scripts, so `rman run lint` checks it
+in CI:
+
+| Script   | Command                                                                                                                         |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `lint`   | `cargo clippy --all-targets --locked -- -D warnings && cargo fmt --all --check && RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --locked` |
+| `format` | `cargo fmt --all`                                                                                                               |
+| `build`  | `cargo build --release --locked`                                                                                                |
+| `clean`  | `cargo clean`                                                                                                                   |
+
+- **`lint` builds the docs**, because rustdoc's own lints (a broken intra-doc link, a bare URL) run
+  only there. Clippy does not report them.
+- **Lint levels are not here.** Cargo cannot inherit `[workspace.lints]` from another repository,
+  so each repository sets its own levels in `Cargo.toml`. The preset only makes every warning fail.
+- **`--locked` needs a committed `Cargo.lock`.** Commit it for a library-only crate too, or override
+  `lint` and `build`.
+- **The preset does not load `rman:cargo` for you.** Without it no package is a Cargo package and
+  these scripts do nothing, so a Node repository that happens to hold a `Cargo.toml` is unaffected.
+
+To change a script, write it in the Rust package's own `.rmanrc.yml`. A level closer to the
+package wins over the preset:
+
+```yaml
+# gateway/.rmanrc.yml
+run:
+  lint: cargo clippy --all-targets -- -D warnings
+```
+
+**At the repository root, write it under `"[platform:cargo]"`.** An unmarked `run.lint` next to the
+`extends` line loses to the preset's block, for the reason given under
+[Overriding a `var` needs a selector block](#overriding-a-var-needs-a-selector-block).
+
+A Rust repository with no `package.json` has no `node_modules` to install the preset into. When the
+repository's own `node_modules` does not have a package named in `extends`, rman looks next to its
+own installation, so installing rman and the preset globally together
+(`npm i -g rman @panates/rman-preset`) should serve such a repository. This was measured on a
+hand-built copy of that layout, not on a real global install.
+
 ## Overriding and adding
 
 A key you declare replaces this config's:

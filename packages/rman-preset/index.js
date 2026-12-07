@@ -1,6 +1,6 @@
 /**
  * The preset itself: the settings that hold whatever technology a repository is, with the Node
- * ones merged underneath through `extends`.
+ * and Cargo ones merged underneath through `extends`.
  *
  * @type {import('rman').RmanNodeConfig}
  */
@@ -27,7 +27,7 @@
  * used to avoid that by inheriting its declared type; an object literal here has to say the type
  * out loud. */
 export default {
-  extends: ['./node/config.js'],
+  extends: ['./node/config.js', './cargo/config.js'],
 
   /* **Platform-neutral, so they sit here rather than in `node/config.js`.** None of the three says
    * anything about npm: how a repository numbers its packages, and whether a release writes its
