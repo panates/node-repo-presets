@@ -27,7 +27,7 @@
     "prepublish": "npm run format && npm run lint"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22"
   },
   "author": "Panates",
   "license": "MIT",

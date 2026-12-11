@@ -15,7 +15,7 @@
     "prepublish": "npm run format"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22"
   },
   "author": "Panates",
   "license": "MIT",
