@@ -1,3 +1,12 @@
+/**
+ * The TypeDoc plugin of `@panates/typedoc-config`. In every group of every page it lists members
+ * in three bands: ordinary, then deprecated, then symbol-keyed. It also adds the `panates` router
+ * and, with `apiSidebarFrontmatter`, Docusaurus sidebar frontmatter.
+ *
+ * A repository loads it through `typedocOptions()` or `typedoc.json`, which name it in `plugin`.
+ *
+ * @module \@panates/typedoc-config/member-order
+ */
 import type { Application, Reflection } from 'typedoc';
 import { MemberRouter } from 'typedoc-plugin-markdown';
 
@@ -19,8 +28,18 @@ export declare const KIND_FOLDERS: Readonly<Record<string, string>>;
 /** The `member` router, with a top-level namespace in `namespaces/<name>` beside the other kinds. */
 export declare class PanatesRouter extends MemberRouter {}
 
-/** Whether a reflection is deprecated: by its own comment, a call signature's or an accessor's. */
+/**
+ * Tells whether a reflection is deprecated, by its own comment or by the comment of one of its
+ * call signatures or accessors.
+ *
+ * @param reflection - The reflection to look at.
+ * @returns `true` when it carries a `@deprecated` tag.
+ */
 export declare function isDeprecated(reflection: Reflection): boolean;
 
-/** Registers the plugin with a TypeDoc application. */
+/**
+ * Registers the plugin with a TypeDoc application. TypeDoc calls it when it loads the plugin.
+ *
+ * @param app - The TypeDoc application.
+ */
 export declare function load(app: Application): void;

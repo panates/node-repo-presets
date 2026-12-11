@@ -1,3 +1,20 @@
+/**
+ * Shared TypeDoc options for Panates API references: the options themselves, and
+ * {@link typedocOptions} for docusaurus-plugin-typedoc. A repository that runs the `typedoc`
+ * command extends `@panates/typedoc-config/typedoc.json` instead.
+ *
+ * @example
+ * ```json
+ * // typedoc.json
+ * {
+ *   "extends": ["@panates/typedoc-config/typedoc.json"],
+ *   "entryPoints": ["./src/index.ts"],
+ *   "out": "./docs/api"
+ * }
+ * ```
+ *
+ * @module \@panates/typedoc-config
+ */
 import type { TypeDocOptions } from 'typedoc';
 import type { PluginOptions } from 'typedoc-plugin-markdown';
 
@@ -17,14 +34,29 @@ export type TypedocOptionsInput = Partial<TypeDocOptions & PluginOptions> & {
   apiSidebarPosition?: number;
 };
 
-/** The absolute path of the member order plugin. */
+/** The absolute path of the member order plugin, for the `plugin` option. */
 export declare const memberOrderPlugin: string;
 
-/** The Panates TypeDoc options. */
+/** The Panates TypeDoc options, the same ones `typedoc.json` holds. */
 export declare const defaults: Readonly<TypedocOptionsInput>;
 
 /**
- * The options for docusaurus-plugin-typedoc: the Panates defaults, the member order plugin with its
- * `panates` router and sidebar frontmatter, and the repository's own options. `out` defaults to `./docs/reference`, the folder `docusaurus.css` styles.
+ * Returns the options for docusaurus-plugin-typedoc: the Panates defaults, the member order plugin
+ * with its `panates` router and Docusaurus sidebar frontmatter, and the repository's own options.
+ *
+ * @param options - The repository's own options, usually `entryPoints` and `tsconfig`. `out`
+ *   defaults to `./docs/reference`, the folder `docusaurus.css` styles. Any other key overrides the
+ *   default of the same name, and a `plugin` list is added after the member order plugin.
+ * @returns The options to pass to the plugin.
+ *
+ * @example
+ * ```ts
+ * // docusaurus.config.ts
+ * import { typedocOptions } from '@panates/typedoc-config';
+ *
+ * export default {
+ *   plugins: [['docusaurus-plugin-typedoc', typedocOptions({ entryPoints: ['./src/index.ts'], tsconfig: './tsconfig.json' })]],
+ * };
+ * ```
  */
 export declare function typedocOptions(options?: TypedocOptionsInput): TypedocOptionsInput;
