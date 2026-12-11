@@ -30,7 +30,6 @@ export const defaults = Object.freeze({
   typeDeclarationFormat: 'htmlTable',
   tableColumnSettings: { hideInherited: true, hideOverrides: true, leftAlignHeaders: true },
   pageTitleTemplates: { index: 'API Reference', member: '{name}' },
-  sidebar: { pretty: true },
   // A type the public API names but the entry point does not export, and a {@link} that leads
   // nowhere. `typedoc --emit none --treatValidationWarningsAsErrors` fails on them in CI.
   validation: { notExported: true, invalidLink: true, rewrittenLink: true, notDocumented: false },
@@ -52,6 +51,8 @@ export function typedocOptions(options = {}) {
     plugin: [memberOrderPlugin, ...plugin],
     // The member order plugin's router: top-level namespaces in namespaces/, beside the other kinds
     router: 'panates',
+    // docusaurus-plugin-typedoc's own option: the plain `typedoc` command rejects it as unknown
+    sidebar: { pretty: true },
     apiSidebarFrontmatter: true,
     ...rest,
   };

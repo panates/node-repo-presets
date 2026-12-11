@@ -23,9 +23,6 @@
     "index": "API Reference",
     "member": "{name}"
   },
-  "sidebar": {
-    "pretty": true
-  },
   "validation": {
     "notExported": true,
     "invalidLink": true,

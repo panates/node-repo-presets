@@ -59,6 +59,20 @@ Extend the shared file in the repository's `typedoc.json`:
 
 This writes Markdown through `typedoc-plugin-markdown`, without the Docusaurus sidebar frontmatter.
 
+A `plugin` list in the repository's `typedoc.json` replaces the shared one instead of adding to it. To add a plugin, list the shared two as well:
+
+```json
+{
+  "plugin": [
+    "typedoc-plugin-markdown",
+    "./node_modules/@panates/typedoc-config/member-order.js",
+    "typedoc-plugin-example"
+  ]
+}
+```
+
+The member order plugin is named by path, because TypeDoc imports a plugin named by package from its own folder, where a strict pnpm install does not let it see this package.
+
 ## What it sets
 
 - Private, protected and `@internal` members are left out. Sources are not linked.
