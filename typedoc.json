@@ -1,0 +1,21 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "extends": ["@panates/typedoc-config/typedoc.json"],
+  "name": "node-repo-presets",
+  "entryPoints": [
+    "packages/eslint-config/index.d.ts",
+    "packages/eslint-config/configs/base.d.ts",
+    "packages/eslint-config/configs/node.d.ts",
+    "packages/eslint-config/configs/browser.d.ts",
+    "packages/eslint-config-ts/index.d.ts",
+    "packages/eslint-config-react/index.d.ts",
+    "packages/eslint-config-react/configs/next.d.ts",
+    "packages/eslint-config-react/configs/vite.d.ts",
+    "packages/prettier-config/index.d.ts",
+    "packages/rman-preset/index.d.ts",
+    "packages/typedoc-config/index.d.ts",
+    "packages/typedoc-config/member-order.d.ts"
+  ],
+  "tsconfig": "tsconfig.json",
+  "out": "docs/api"
+}

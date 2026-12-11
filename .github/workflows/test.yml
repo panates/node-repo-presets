@@ -46,6 +46,22 @@ jobs:
       - name: Run unit tests
         run: pnpm run citest
 
+      # The API reference in docs/api is generated from the packages' .d.ts files and committed.
+      # A type the API names but does not export, or a broken {@link}, fails the run.
+      - name: Check the API reference
+        run: pnpm run docs:check
+
+      # Regenerating must leave docs/api as committed. `git status` also sees new pages, which
+      # `git diff` would miss.
+      - name: Check the API reference is up to date
+        run: |
+          pnpm run docs
+          if [ -n "$(git status --porcelain docs/api)" ]; then
+            git status --short docs/api
+            echo "::error::docs/api is out of date: run \`pnpm run docs\` and commit the result."
+            exit 1
+          fi
+
       # release.yml sends this report to Coveralls under the release commit on main
       - name: Keep the coverage report for the release
         uses: actions/upload-artifact@v7

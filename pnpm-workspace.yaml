@@ -12,8 +12,10 @@ allowBuilds:
   unrs-resolver: true
 
 # glob and minimatch below these versions fall in moderate advisories (GHSA-qxr8-q827-836c,
-# GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4). @netlify/parse-npm-script needs the minimatch 3 API.
+# GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4). @netlify/parse-npm-script needs the minimatch 3 API,
+# typedoc the minimatch 10 one: on 11 its glob expansion fails with "mini.matchOne is not a function".
 overrides:
   glob: ^14.0.7
   minimatch: ^11.0.9
   '@netlify/parse-npm-script>minimatch': ^3.1.5
+  typedoc>minimatch: ^10.2.5
