@@ -1,4 +1,3 @@
-/* eslint-disable tsdoc/syntax -- `@category` is a TypeDoc tag the TSDoc rule does not know */
 import { EventEmitter } from 'node:events';
 import type { TcpSocketConnectOpts } from 'node:net';
 import { Readable } from 'node:stream';
