@@ -1,6 +1,6 @@
 {
   "name": "@panates/eslint-config-ts",
-  "version": "2.5.4",
+  "version": "3.0.0",
   "description": "TypeScript rules for Panates ESLint config, following our styleguide",
   "type": "module",
   "module": "index.js",
