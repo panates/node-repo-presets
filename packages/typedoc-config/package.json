@@ -39,7 +39,7 @@
     "typedoc-plugin-markdown": "^4.14.1"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22"
   },
   "author": "Panates",
   "license": "MIT",
