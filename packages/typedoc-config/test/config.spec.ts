@@ -144,6 +144,8 @@ describe('@panates/typedoc-config', () => {
       const config = path.join(tmp, 'typedoc.json');
       fs.writeFileSync(config, JSON.stringify({ extends: ['@panates/typedoc-config/typedoc.json'], out: './api' }));
       const app = await render({ options: config });
+      // The `typedoc` command stops on an option error, such as an option only the Docusaurus plugin knows
+      expect(app.logger.errorCount).toBe(0);
 
       const pool = read(path.join(tmp, 'api'), 'classes/Pool.md');
       expect(methods(pool)).toEqual(ORDER);
