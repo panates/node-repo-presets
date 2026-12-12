@@ -7,9 +7,16 @@
     ".": "./index.js",
     "./base.json": "./base.json",
     "./node.json": "./node.json",
+    "./react.json": "./react.json",
     "./build.json": "./build.json",
     "./package.json": "./package.json"
   },
+  "files": [
+    "base.json",
+    "node.json",
+    "react.json",
+    "build.json"
+  ],
   "scripts": {
     "format": "prettier . --write --log-level=warn",
     "prepublish": "npm run format"
