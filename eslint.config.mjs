@@ -24,4 +24,13 @@ export default [
       'import-x/no-extraneous-dependencies': ['error', { packageDir: import.meta.dirname }],
     },
   },
+  {
+    // import-x looks for the resolver named `node` at `<package dir>/node` as a last resort, and in
+    // this package that is the `node.json` preset. The long name finds nothing on disk either and
+    // falls back to the same built-in Node.js resolver.
+    files: ['packages/tsconfig/**'],
+    settings: {
+      'import-x/resolver': { 'eslint-import-resolver-node': {} },
+    },
+  },
 ];

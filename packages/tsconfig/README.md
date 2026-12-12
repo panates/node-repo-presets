@@ -23,11 +23,14 @@ Extend a preset by its file name:
 }
 ```
 
-| File         | What it sets                                                                                           |
-| ------------ | ------------------------------------------------------------------------------------------------------ |
-| `base.json`  | strict checks, `esnext` target and modules, `bundler` resolution, `verbatimModuleSyntax`, no emit      |
-| `node.json`  | `base.json` with `nodenext` modules and resolution and the Node.js types                               |
-| `build.json` | the emit options for a build: declarations, no source maps; combine it with `base.json` or `node.json` |
+| File         | What it sets                                                                                              |
+| ------------ | --------------------------------------------------------------------------------------------------------- |
+| `base.json`  | strict checks, `esnext` target and modules, `bundler` resolution, `verbatimModuleSyntax`, no emit         |
+| `node.json`  | `base.json` with `nodenext` modules and resolution and the Node.js types                                  |
+| `react.json` | `base.json` with `react-jsx`, the DOM types and JSON imports, for a React library or app a bundler builds |
+| `build.json` | the emit options for a build: declarations, no source maps; combine it with `base.json` or `node.json`    |
+
+Use `react.json` for a React package built by tsup, Vite or Next.js: it keeps the `bundler` resolution and the no-emit setting of `base.json`. Next.js sets `jsx` itself when it starts.
 
 A build config extends both, for example `"extends": ["@panates/tsconfig/node.json", "@panates/tsconfig/build.json"]`.
 
