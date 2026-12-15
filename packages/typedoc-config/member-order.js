@@ -16,6 +16,11 @@
  * (default `['@types/node']`) is left out, so a class extending `EventEmitter` or `Readable` does
  * not list Node's members. Members the class declares or overrides itself stay, and so do
  * constructors, since a class with none of its own is built through its base's.
+ *
+ * Row anchors: with the `apiDocusaurusAnchors` option (on in `typedocOptions()`, off by default),
+ * the `<a id>` that typedoc-plugin-markdown writes before each table row becomes Docusaurus's own
+ * `Link` with that id. Docusaurus records the anchors of its components only, so links to
+ * `#property-...` rows were reported as broken anchors. The HTML stays the same `<a id>`.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,6 +29,32 @@ import { MarkdownPageEvent, MemberRouter } from 'typedoc-plugin-markdown';
 
 /** The name of the option that turns the Docusaurus sidebar frontmatter on. */
 export const SIDEBAR_FRONTMATTER_OPTION = 'apiSidebarFrontmatter';
+
+/** The name of the option that makes table row anchors visible to Docusaurus's link check. */
+export const DOCUSAURUS_ANCHORS_OPTION = 'apiDocusaurusAnchors';
+
+/** The name the anchor component is imported under in each page; unlikely to clash. */
+const ANCHOR_COMPONENT = 'ApiAnchor';
+
+/**
+ * Turns every `<a id="..."></a>` of a page into `<ApiAnchor id="..." />` and imports
+ * `@docusaurus/Link` under that name, after the frontmatter. With only an `id`, `Link` registers
+ * the anchor with the broken link check and renders a plain `<a id>`.
+ *
+ * @param {string} contents - The page's Markdown
+ * @returns {string} The page, unchanged when it has no row anchor
+ */
+export const registerAnchors = contents => {
+  let count = 0;
+  const body = contents.replace(/<a id="([^"]+)"><\/a>/g, (_, id) => {
+    count++;
+    return `<${ANCHOR_COMPONENT} id="${id}" />`;
+  });
+  if (!count) return contents;
+  const line = `import ${ANCHOR_COMPONENT} from '@docusaurus/Link';\n\n`;
+  const frontmatter = /^---\r?\n[\s\S]*?\r?\n---\r?\n(?:\r?\n)?/.exec(body);
+  return frontmatter ? frontmatter[0] + line + body.slice(frontmatter[0].length) : line + body;
+};
 
 /** The name of the router this plugin registers; `typedocOptions()` selects it. */
 export const ROUTER_NAME = 'panates';
@@ -246,6 +277,23 @@ export function load(app) {
     ];
     page.contents = addFrontmatter(page.contents.replace(/^# ~~(.+?)~~$/m, '# $1'), lines);
   });
+
+  app.options.addDeclaration({
+    name: DOCUSAURUS_ANCHORS_OPTION,
+    help: "[@panates/typedoc-config] Write table row anchors as Docusaurus's Link, so its broken anchor check sees them.",
+    type: ParameterType.Boolean,
+    defaultValue: false,
+  });
+
+  // After the frontmatter, which registerAnchors keeps on top
+  app.renderer.on(
+    MarkdownPageEvent.END,
+    page => {
+      if (!app.options.getValue(DOCUSAURUS_ANCHORS_OPTION) || !page.contents) return;
+      page.contents = registerAnchors(page.contents);
+    },
+    -100,
+  );
 
   app.renderer.on(RendererEvent.BEGIN, event => {
     for (const reflection of Object.values(event.project.reflections)) {
