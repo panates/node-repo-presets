@@ -19,6 +19,19 @@ export declare const EXCLUDE_INHERITED_OPTION = 'excludeInheritedFrom';
 /** The name of the option that places the reference's own category in the Docusaurus sidebar. */
 export declare const SIDEBAR_POSITION_OPTION = 'apiSidebarPosition';
 
+/** The name of the option that makes table row anchors visible to Docusaurus's broken anchor check. */
+export declare const DOCUSAURUS_ANCHORS_OPTION = 'apiDocusaurusAnchors';
+
+/**
+ * Turns every `<a id="..."></a>` of a page into `<ApiAnchor id="..." />` and imports
+ * `@docusaurus/Link` as `ApiAnchor` after the frontmatter. With only an `id`, `Link` registers the
+ * anchor with Docusaurus's broken link check and renders the same `<a id>`.
+ *
+ * @param contents - The page's Markdown.
+ * @returns The page, unchanged when it has no row anchor.
+ */
+export declare function registerAnchors(contents: string): string;
+
 /** The name of the router this plugin registers; `typedocOptions()` selects it. */
 export declare const ROUTER_NAME = 'panates';
 

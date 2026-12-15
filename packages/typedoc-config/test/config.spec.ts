@@ -81,6 +81,26 @@ describe('@panates/typedoc-config', () => {
     });
   });
 
+  describe('Docusaurus row anchors', () => {
+    it("writes each table row anchor as Docusaurus's Link, imported after the frontmatter", async () => {
+      await render(typedocOptions({ out: tmp, plugin: ['typedoc-plugin-markdown'] }));
+
+      const page = read(tmp, 'interfaces/ConnectOptions.md');
+      expect(page).toMatch(/^---\nsidebar_position: 1\n---\n\nimport ApiAnchor from '@docusaurus\/Link';\n\n/);
+      expect(page).toContain('<ApiAnchor id="property-database" />');
+      expect(page).not.toContain('<a id=');
+      // A page with no table row anchor gets no import
+      expect(read(tmp, 'classes/OldPool.md')).not.toContain('import ApiAnchor');
+    });
+
+    it('leaves the anchors as they are when apiDocusaurusAnchors is off', async () => {
+      await render(typedocOptions({ out: tmp, plugin: ['typedoc-plugin-markdown'], apiDocusaurusAnchors: false }));
+      const page = read(tmp, 'interfaces/ConnectOptions.md');
+      expect(page).toContain('<a id="property-database"></a>');
+      expect(page).not.toContain('ApiAnchor');
+    });
+  });
+
   describe('excludeInheritedFrom', () => {
     /** The headings of a page's sections and members, in page order. */
     const headings = (page: string) => [...page.matchAll(/^###? (.+)$/gm)].map(m => m[1].replaceAll('\\', ''));
@@ -156,6 +176,7 @@ describe('@panates/typedoc-config', () => {
       expect(app.logger.warningCount).toBeGreaterThan(0);
       // No Docusaurus files on this route, and the markdown plugin's own folders
       expect(fs.existsSync(path.join(tmp, 'api', 'classes', '_category_.json'))).toBe(false);
+      expect(read(path.join(tmp, 'api'), 'interfaces/ConnectOptions.md')).not.toContain('ApiAnchor');
     });
   });
 });

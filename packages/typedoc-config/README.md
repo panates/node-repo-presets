@@ -45,6 +45,8 @@ typedocOptions({ entryPoints: ['./src/index.ts'], tsconfig: './tsconfig.json', a
 
 The output folder is rewritten on every build, so this is the way to give it a position: a `_category_.json` of your own there would be deleted.
 
+The tables of properties, parameters and enum members mark each row with an `<a id>`. Docusaurus only records the anchors its own components render, so its broken link check reported every link to such a row (`#property-name`) as a broken anchor. `typedocOptions()` therefore writes each of them as Docusaurus's `Link` with that id, imported at the top of the page as `ApiAnchor`. The rendered HTML is the same `<a id>`, and a link to a row that does not exist is still reported. Nothing is needed in the site. Pass `apiDocusaurusAnchors: false` to keep the plain `<a id>`.
+
 ## Use with the `typedoc` command
 
 Extend the shared file in the repository's `typedoc.json`:

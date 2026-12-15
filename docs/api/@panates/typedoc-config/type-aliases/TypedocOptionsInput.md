@@ -26,6 +26,24 @@ Options of TypeDoc and typedoc-plugin-markdown, plus the member order plugin's o
 <tr>
 <td>
 
+`apiDocusaurusAnchors?`
+
+</td>
+<td>
+
+`boolean`
+
+</td>
+<td>
+
+Write the `<a id>` before each table row as Docusaurus's `Link`, so its broken anchor check sees
+links to `#property-...` rows. On in `typedocOptions()`; the pages then need Docusaurus.
+
+</td>
+</tr>
+<tr>
+<td>
+
 `apiSidebarFrontmatter?`
 
 </td>

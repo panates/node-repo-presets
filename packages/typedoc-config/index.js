@@ -54,6 +54,7 @@ export function typedocOptions(options = {}) {
     // docusaurus-plugin-typedoc's own option: the plain `typedoc` command rejects it as unknown
     sidebar: { pretty: true },
     apiSidebarFrontmatter: true,
+    apiDocusaurusAnchors: true,
     ...rest,
   };
 }

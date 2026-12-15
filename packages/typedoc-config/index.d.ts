@@ -32,6 +32,11 @@ export type TypedocOptionsInput = Partial<TypeDocOptions & PluginOptions> & {
    * the output folder's `_category_.json`. Needs `apiSidebarFrontmatter`.
    */
   apiSidebarPosition?: number;
+  /**
+   * Write the `<a id>` before each table row as Docusaurus's `Link`, so its broken anchor check sees
+   * links to `#property-...` rows. On in `typedocOptions()`; the pages then need Docusaurus.
+   */
+  apiDocusaurusAnchors?: boolean;
 };
 
 /** The absolute path of the member order plugin, for the `plugin` option. */

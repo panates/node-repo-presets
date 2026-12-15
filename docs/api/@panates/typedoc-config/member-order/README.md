@@ -18,6 +18,7 @@ A repository loads it through `typedocOptions()` or `typedoc.json`, which name i
 
 ## Variables
 
+- [DOCUSAURUS\_ANCHORS\_OPTION](variables/DOCUSAURUS_ANCHORS_OPTION.md)
 - [EXCLUDE\_INHERITED\_OPTION](variables/EXCLUDE_INHERITED_OPTION.md)
 - [KIND\_FOLDERS](variables/KIND_FOLDERS.md)
 - [ROUTER\_NAME](variables/ROUTER_NAME.md)
@@ -28,3 +29,4 @@ A repository loads it through `typedocOptions()` or `typedoc.json`, which name i
 
 - [isDeprecated](functions/isDeprecated.md)
 - [load](functions/load.md)
+- [registerAnchors](functions/registerAnchors.md)
